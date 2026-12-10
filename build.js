@@ -902,7 +902,7 @@ function renderCard(l, cardTpl) {
     });
 }
 
-// ===== NÁVRH: VIDEO, SDÍLENÍ, PODOBNÉ NABÍDKY, REALIZACE =====
+// ===== NÁVRH: REALIZACE =====
 
 /** [DOPLNIT: …] v textu → žlutě zvýrazněné místo, které musí Honza vyplnit. */
 let doplnitPocet = 0;
@@ -911,74 +911,6 @@ function renderDoplnit(html) {
         doplnitPocet++;
         return `<mark class="doplnit">DOPLNIT${co ? ': ' + co : ''}</mark>`;
     });
-}
-
-function youtubeId(url) {
-    const m = String(url).match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([\w-]{11})/);
-    return m ? m[1] : null;
-}
-
-/** Video prohlídka / dron. Přehrávač se načte až po kliknutí (youtube-nocookie),
- *  takže stránka nezpomalí a YouTube nic nesleduje, dokud člověk nechce. */
-function renderVideo(l) {
-    if (!l.video) return '';
-    const popis = escapeHtml(l.video_popis || 'Projděte si nemovitost, jako byste byli na prohlídce.');
-    let prehravac;
-    if (l.video === 'navrh') {
-        prehravac = `            <div class="video-ram video-navrh">
-                <span class="video-play" aria-hidden="true">▶</span>
-                <span class="video-navrh-text">Sem přijde video prohlídka nebo záběr z dronu.<br><mark class="doplnit">DOPLNIT: odkaz na YouTube do pole „video:“ v info.md</mark></span>
-            </div>`;
-        doplnitPocet++;
-    } else {
-        const id = youtubeId(l.video);
-        if (!id) return '';
-        prehravac = `            <button type="button" class="video-ram" data-youtube="${id}" aria-label="Přehrát video">
-                <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
-                <span class="video-play" aria-hidden="true">▶</span>
-            </button>`;
-    }
-    return `<section class="video-sekce">
-    <div class="container">
-        <h2 class="section-title" data-i18n="rz.video.title">Video prohlídka</h2>
-        <p class="video-popis"${l.video_popis ? '' : ' data-i18n="rz.video.desc"'}>${popis}</p>
-${prehravac}
-    </div>
-</section>`;
-}
-
-/** Sdílení: WhatsApp, e-mail, kopírovat odkaz; na mobilu nativní „Sdílet“. */
-function renderSdileni(l, canonical) {
-    const text = `${l.title} — ${l.price}`;
-    const wa = `https://wa.me/?text=${encodeURIComponent(text + '\n' + canonical)}`;
-    const mail = `mailto:?subject=${encodeURIComponent(l.title)}&body=${encodeURIComponent(text + '\n\n' + canonical)}`;
-    return `
-                <div class="sdileni" data-url="${escapeHtml(canonical)}" data-titulek="${escapeHtml(l.title)}">
-                    <span class="sdileni-popis" data-i18n="rz.share.label">Poslat dál:</span>
-                    <button type="button" class="sdileni-btn sdileni-nativni" hidden data-i18n="rz.share.native">Sdílet</button>
-                    <a class="sdileni-btn" href="${escapeHtml(wa)}" target="_blank" rel="noopener">WhatsApp</a>
-                    <a class="sdileni-btn" href="${escapeHtml(mail)}" data-i18n="rz.share.email">E-mail</a>
-                    <button type="button" class="sdileni-btn sdileni-kopirovat" data-i18n="rz.share.copy">Kopírovat odkaz</button>
-                </div>`;
-}
-
-/** Podobné nabídky pod detailem: stejný druh, nejdřív volné, nejdřív stejné město. */
-function renderPodobne(l, listings, cardTpl) {
-    const mesto = cityOf(l);
-    const kandidati = listings.filter((x) => x.slug !== l.slug && !x.skryto && AVAILABLE.has(x.status)
-        && (l.type === 'investicni' ? x.type === 'investicni' : x.type !== 'investicni'));
-    const skore = (x) => (x.type === l.type ? 2 : 0) + (cityOf(x) === mesto ? 1 : 0);
-    const vyber = kandidati.sort((a, b) => skore(b) - skore(a)).slice(0, 3);
-    if (!vyber.length) return '';
-    const [klic, nadpis] = CLOSED.has(l.status) ? ['rz.similar.closed', 'Aktuálně v nabídce'] : ['rz.similar.open', 'Mohlo by vás zajímat'];
-    return `<section class="podobne-sekce">
-    <div class="container">
-        <h2 class="section-title" data-i18n="${klic}">${nadpis}</h2>
-        <div class="listing-grid">
-${vyber.map((x) => renderCard(x, cardTpl)).join('\n')}
-        </div>
-    </div>
-</section>`;
 }
 
 const REALIZACE_CASTI = ['Výchozí stav', 'Co jsme udělali', 'Výsledek'];
@@ -1556,10 +1488,6 @@ function readListing(type, slug, errors) {
         // Poznamka pod pudorysem. Pouziva se, kdyz se plocha na vykresu lisi
         // od smluvni — vykres byva prekresleny a neni meritkem.
         pudorys_note: str(data.pudorys_note),
-        // Video prohlídka nebo let dronem — odkaz na YouTube (NÁVRH).
-        // Hodnota "navrh" ukáže jen zástupný blok pro náhled.
-        video: str(data.video),
-        video_popis: str(data.video_popis),
         // Realizace (NÁVRH): krátká fakta do karty a hlavičky příběhu.
         realizace: data.realizace || null,
         realizace_pribeh: sections.realizace_pribeh || '',
@@ -2130,9 +2058,6 @@ function build() {
             form_title: escapeHtml(l.title),
             form_message: escapeHtml('Mám zájem o prohlídku: ' + l.title),
             pudorysy: renderPudorysy(l),
-            video: renderVideo(l),
-            sdileni: renderSdileni(l, canonical),
-            podobne: renderPodobne(l, listings, cardTpl),
             realizace_blok: renderRealizaceBlok(l),
             mapa: renderMapa(l),
             status_ribbon: isInvest ? '' : statusRibbon,

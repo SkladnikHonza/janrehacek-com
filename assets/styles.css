@@ -3725,24 +3725,9 @@ select:-webkit-autofill {
     color: var(--text-muted); max-width: 70ch;
 }
 
-/* ===== NÁVRH: sdílení, video, podobné nabídky, realizace ===== */
+/* ===== NÁVRH: realizace ===== */
 mark.doplnit { background: #ffe066; color: #5a4300; padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: .9em; }
 
-.sdileni { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
-.sdileni-popis { font-size: 13px; color: var(--text-muted); margin-right: 4px; }
-.sdileni-btn { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text); text-decoration: none; cursor: pointer; }
-.sdileni-btn:hover { border-color: var(--accent); color: var(--accent-text); }
-
-.video-sekce { padding: 64px 0 24px; }
-.video-popis { color: var(--text-muted); margin: -8px 0 22px; }
-.video-ram { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: var(--radius); overflow: hidden; background: var(--bg-dark); cursor: pointer; }
-.video-ram img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
-.video-play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--bg-dark); display: grid; place-items: center; font-size: 28px; padding-left: 5px; }
-.video-navrh { display: flex; flex-direction: column; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, #1b1e24, #1b1e24 14px, #22262d 14px, #22262d 28px); cursor: default; }
-.video-navrh .video-play { position: static; margin: 0 0 14px; }
-.video-navrh-text { color: #fff; text-align: center; line-height: 1.7; font-size: 15px; display: flex; flex-direction: column; align-items: center; }
-
-.podobne-sekce { padding: 72px 0 24px; }
 
 .realizace-blok { padding: 64px 0 32px; background: var(--bg-card); border-bottom: 1px solid var(--border); }
 .realizace-fakta { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 26px; }
