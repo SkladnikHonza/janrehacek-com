@@ -3785,3 +3785,6 @@ mark.doplnit { background: #ffe066; color: #5a4300; padding: 1px 6px; border-rad
 @media (max-width: 600px) {
     .realizace-srovnani { grid-template-columns: 1fr; }
 }
+
+.listing-divider-odkaz { margin-left: 10px; font-weight: 600; color: var(--accent-text); text-decoration: none; white-space: nowrap; }
+.listing-divider-odkaz:hover { text-decoration: underline; }

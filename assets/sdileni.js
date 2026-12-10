@@ -12,7 +12,13 @@
         }
         var kop = box.querySelector('.sdileni-kopirovat');
         if (kop) kop.addEventListener('click', function () {
-            var hotovo = function () { kop.textContent = 'Zkopírováno ✓'; setTimeout(function () { kop.textContent = 'Kopírovat odkaz'; }, 2000); };
+            var hotovo = function () {
+                var jazyk = document.documentElement.getAttribute('lang') || 'cs';
+                var t = (window.translations && window.translations[jazyk]) || {};
+                var puvodni = kop.textContent;
+                kop.textContent = t['rz.share.copied'] || 'Zkopírováno ✓';
+                setTimeout(function () { kop.textContent = puvodni; }, 2000);
+            };
             if (navigator.clipboard) navigator.clipboard.writeText(url).then(hotovo, function () { prompt('Odkaz:', url); });
             else prompt('Odkaz:', url);
         });

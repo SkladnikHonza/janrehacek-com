@@ -940,8 +940,8 @@ function renderVideo(l) {
     }
     return `<section class="video-sekce">
     <div class="container">
-        <h2 class="section-title">Video prohlídka</h2>
-        <p class="video-popis">${popis}</p>
+        <h2 class="section-title" data-i18n="rz.video.title">Video prohlídka</h2>
+        <p class="video-popis"${l.video_popis ? '' : ' data-i18n="rz.video.desc"'}>${popis}</p>
 ${prehravac}
     </div>
 </section>`;
@@ -954,11 +954,11 @@ function renderSdileni(l, canonical) {
     const mail = `mailto:?subject=${encodeURIComponent(l.title)}&body=${encodeURIComponent(text + '\n\n' + canonical)}`;
     return `
                 <div class="sdileni" data-url="${escapeHtml(canonical)}" data-titulek="${escapeHtml(l.title)}">
-                    <span class="sdileni-popis">Poslat dál:</span>
-                    <button type="button" class="sdileni-btn sdileni-nativni" hidden>Sdílet</button>
+                    <span class="sdileni-popis" data-i18n="rz.share.label">Poslat dál:</span>
+                    <button type="button" class="sdileni-btn sdileni-nativni" hidden data-i18n="rz.share.native">Sdílet</button>
                     <a class="sdileni-btn" href="${escapeHtml(wa)}" target="_blank" rel="noopener">WhatsApp</a>
-                    <a class="sdileni-btn" href="${escapeHtml(mail)}">E-mail</a>
-                    <button type="button" class="sdileni-btn sdileni-kopirovat">Kopírovat odkaz</button>
+                    <a class="sdileni-btn" href="${escapeHtml(mail)}" data-i18n="rz.share.email">E-mail</a>
+                    <button type="button" class="sdileni-btn sdileni-kopirovat" data-i18n="rz.share.copy">Kopírovat odkaz</button>
                 </div>`;
 }
 
@@ -970,10 +970,10 @@ function renderPodobne(l, listings, cardTpl) {
     const skore = (x) => (x.type === l.type ? 2 : 0) + (cityOf(x) === mesto ? 1 : 0);
     const vyber = kandidati.sort((a, b) => skore(b) - skore(a)).slice(0, 3);
     if (!vyber.length) return '';
-    const nadpis = CLOSED.has(l.status) ? 'Aktuálně v nabídce' : 'Mohlo by vás zajímat';
+    const [klic, nadpis] = CLOSED.has(l.status) ? ['rz.similar.closed', 'Aktuálně v nabídce'] : ['rz.similar.open', 'Mohlo by vás zajímat'];
     return `<section class="podobne-sekce">
     <div class="container">
-        <h2 class="section-title">${nadpis}</h2>
+        <h2 class="section-title" data-i18n="${klic}">${nadpis}</h2>
         <div class="listing-grid">
 ${vyber.map((x) => renderCard(x, cardTpl)).join('\n')}
         </div>
@@ -982,6 +982,7 @@ ${vyber.map((x) => renderCard(x, cardTpl)).join('\n')}
 }
 
 const REALIZACE_CASTI = ['Výchozí stav', 'Co jsme udělali', 'Výsledek'];
+const REALIZACE_KLICE = ['rz.step.start', 'rz.step.work', 'rz.step.result'];
 
 function parsePribeh(text) {
     const casti = {};
@@ -1016,15 +1017,15 @@ function renderRealizaceBlok(l) {
     const sloupce = REALIZACE_CASTI.map((nazev, i) => `
             <div class="realizace-krok">
                 <div class="realizace-krok-cislo">${i + 1}</div>
-                <h3>${nazev}</h3>
+                <h3 data-i18n="${REALIZACE_KLICE[i]}">${nazev}</h3>
                 ${odstavce(casti[nazev] || '[DOPLNIT]')}
             </div>`).join('');
     const pred = l.pred[0] ? imgUrl(l, l.pred[0]) : null;
     const po = l.cover ? imgUrl(l, l.cover) : null;
     const srovnani = `
         <div class="realizace-srovnani">
-            <figure>${pred ? `<img src="${pred}" alt="Stav před" loading="lazy">` : '<div class="realizace-chybi"><mark class="doplnit">DOPLNIT: fotka „před“ (soubor pred-01.jpg)</mark></div>'}<figcaption>Před</figcaption></figure>
-            <figure>${po ? `<img src="${po}" alt="Stav po" loading="lazy">` : ''}<figcaption>Po</figcaption></figure>
+            <figure>${pred ? `<img src="${pred}" alt="Stav před" loading="lazy">` : '<div class="realizace-chybi"><mark class="doplnit">DOPLNIT: fotka „před“ (soubor pred-01.jpg)</mark></div>'}<figcaption data-i18n="rz.before">Před</figcaption></figure>
+            <figure>${po ? `<img src="${po}" alt="Stav po" loading="lazy">` : ''}<figcaption data-i18n="rz.after">Po</figcaption></figure>
         </div>`;
     if (!pred) doplnitPocet++;
     const r = l.realizace || {};
@@ -1032,12 +1033,12 @@ function renderRealizaceBlok(l) {
         <blockquote class="realizace-citace">„${renderDoplnit(escapeHtml(r.citace))}“<cite>${renderDoplnit(escapeHtml(r.citace_autor || ''))}</cite></blockquote>` : '';
     return `<section class="realizace-blok">
     <div class="container">
-        <div class="section-eyebrow">Realizace</div>
-        <h2 class="section-title">Jak to proběhlo</h2>
+        <div class="section-eyebrow" data-i18n="rz.eyebrow">Realizace</div>
+        <h2 class="section-title" data-i18n="rz.how">Jak to proběhlo</h2>
         <div class="realizace-fakta">${realizaceFakta(l).map((f) => `<span>${f}</span>`).join('')}</div>${srovnani}
         <div class="realizace-kroky">${sloupce}
         </div>${citace}
-        <div class="realizace-zpet"><a href="/realizace">← Všechny realizace</a></div>
+        <div class="realizace-zpet"><a href="/realizace" data-i18n="rz.back">← Všechny realizace</a></div>
     </div>
 </section>`;
 }
@@ -1056,9 +1057,9 @@ function buildRealizace(listings, cardTpl) {
         ? dobaProdeje(Math.round(sDaty.reduce((a, b) => a + b, 0) / sDaty.length))
         : null;
     const cisla = [
-        [String(uzavrene.length), pluralCz(uzavrene.length, 'prodaná nemovitost', 'prodané nemovitosti', 'prodaných nemovitostí')],
-        [`${plocha.toLocaleString('cs-CZ')} m²`, 'v předaných bytech a domech'],
-        prumer ? [prumer.replace(/^za /, ''), 'průměrně od nabídky po podpis'] : ['<mark class="doplnit">DOPLNIT</mark>', 'průměrná doba prodeje (pole „nabidnuto:“ a „prodano:“)'],
+        [String(uzavrene.length), pluralCz(uzavrene.length, 'prodaná nemovitost', 'prodané nemovitosti', 'prodaných nemovitostí'), 'rz.stat.count'],
+        [`${plocha.toLocaleString('cs-CZ')} m²`, 'v předaných bytech a domech', 'rz.stat.area'],
+        prumer ? [prumer.replace(/^za /, ''), 'průměrně od nabídky po podpis', 'rz.stat.time'] : ['<mark class="doplnit">DOPLNIT</mark>', 'průměrná doba prodeje (pole „nabidnuto:“ a „prodano:“)', ''],
     ];
     if (!prumer) doplnitPocet++;
     const karty = uzavrene.map((l) => {
@@ -1067,13 +1068,13 @@ function buildRealizace(listings, cardTpl) {
         const img = cardImage(l);
         return `            <a href="${listingUrl(l)}#realizace" class="realizace-karta">
                 <div class="realizace-karta-foto"><img src="${img.src}"${img.srcset} alt="${escapeHtml(l.title)}" loading="lazy" decoding="async"${img.dims}>
-                    <span class="realizace-karta-stitek">${l.status === 'pronajato' ? 'Pronajato' : 'Prodáno'}</span></div>
+                    <span class="realizace-karta-stitek" data-i18n="${l.status === 'pronajato' ? 'rz.rented' : 'rz.sold'}">${l.status === 'pronajato' ? 'Pronajato' : 'Prodáno'}</span></div>
                 <div class="realizace-karta-telo">
                     <div class="listing-card-location">${escapeHtml(l.location_short)}</div>
                     <h3>${escapeHtml(l.title)}</h3>
                     <div class="realizace-fakta">${realizaceFakta(l).map((f) => `<span>${f}</span>`).join('')}</div>
                     <p>${renderDoplnit(renderInline(vytah))}</p>
-                    <span class="listing-card-link">Celý příběh →</span>
+                    <span class="listing-card-link" data-i18n="rz.card.link">Celý příběh →</span>
                 </div>
             </a>`;
     }).join('\n');
@@ -1085,11 +1086,11 @@ function buildRealizace(listings, cardTpl) {
 
 <header class="page-header">
     <div class="container">
-        <div class="page-header-eyebrow">Realizace</div>
-        <h1>Co už máme <em>za sebou.</em></h1>
-        <p class="page-header-text">Byty a domy, které jsme prodali nebo pronajali. U každé najdete, v jakém stavu nemovitost byla, co jsme s ní udělali a jak to dopadlo.</p>
+        <div class="page-header-eyebrow" data-i18n="rz.eyebrow">Realizace</div>
+        <h1 data-i18n-html="rz.h1">Co už máme <em>za sebou.</em></h1>
+        <p class="page-header-text" data-i18n="rz.lead">Byty a domy, které jsme prodali nebo pronajali. U každé najdete, v jakém stavu nemovitost byla, co jsme s ní udělali a jak to dopadlo.</p>
         <div class="realizace-cisla">
-${cisla.map(([c, p]) => `            <div><strong>${c}</strong><span>${p}</span></div>`).join('\n')}
+${cisla.map(([c, p, k]) => `            <div><strong>${c}</strong><span${k ? ` data-i18n="${k}"` : ''}>${p}</span></div>`).join('\n')}
         </div>
     </div>
 </header>
@@ -1104,10 +1105,10 @@ ${karty}
 
 <section class="listing-cta-block">
     <div class="container">
-        <div class="section-eyebrow">Máte podobnou nemovitost?</div>
-        <h2>Řeknu vám, kolik za ni dostanete a&nbsp;jak rychle.</h2>
-        <p>Odhad ceny je zdarma a nezávazný. Ozvu se obvykle do 24 hodin.</p>
-        <p><a href="/odhad-ceny" class="btn btn-primary">Odhad ceny zdarma</a> &nbsp; <a href="/investors" class="btn btn-outline">Aktuální investice</a></p>
+        <div class="section-eyebrow" data-i18n="rz.cta.eyebrow">Máte podobnou nemovitost?</div>
+        <h2 data-i18n-html="rz.cta.title">Řeknu vám, kolik za ni dostanete a&nbsp;jak rychle.</h2>
+        <p data-i18n="rz.cta.text">Odhad ceny je zdarma a nezávazný. Ozvu se obvykle do 24 hodin.</p>
+        <p><a href="/odhad-ceny" class="btn btn-primary" data-i18n="nav.valuation">Odhad ceny zdarma</a> &nbsp; <a href="/investors" class="btn btn-outline" data-i18n="rz.cta.invest">Aktuální investice</a></p>
     </div>
 </section>
 
@@ -1121,8 +1122,8 @@ ${karty}
     // Návrh: zatím mimo vyhledávače.
     html = html.replace('<meta name="description"', '<meta name="robots" content="noindex, follow">\n<meta name="description"');
     html = html.replace(' class="active" data-i18n="nav.listings"', ' data-i18n="nav.listings"')
-        .replace('<li><a href="/references" data-i18n="nav.testimonials">Reference</a></li>',
-                 '<li><a href="/realizace" class="active">Realizace</a></li>\n            <li><a href="/references" data-i18n="nav.testimonials">Reference</a></li>');
+        .replace('<a href="/realizace" data-i18n="nav.realizace">', '<a href="/realizace" class="active" data-i18n="nav.realizace">');
+    html = html.replace('</body>', '<script src="/assets/realizace-i18n.js" defer></script>\n</body>');
     const dir = path.join(ROOT, 'realizace');
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html);
@@ -2165,8 +2166,22 @@ function build() {
             type_index_path: isInvest ? '/investors' : `/nabidka/${l.type}`,
         });
 
+        let vystup = html;
+        if (CLOSED.has(l.status)) {
+            // Prodaný byt už prohlídku nenabízí — z výzvy je pozvánka pro
+            // majitele podobné nemovitosti (NÁVRH).
+            vystup = vystup
+                .replace(/<div class="section-eyebrow" data-i18n="(?:listings|investors)\.detail\.cta_eyebrow">[^<]*<\/div>/,
+                    '<div class="section-eyebrow" data-i18n="rz.cta.eyebrow">Máte podobnou nemovitost?</div>')
+                .replace(/<h2 data-i18n-html="listings\.detail\.cta_title">[^<]*(?:&nbsp;[^<]*)?<\/h2>/,
+                    '<h2 data-i18n-html="rz.cta.title">Řeknu vám, kolik za ni dostanete a&nbsp;jak rychle.</h2>')
+                .replace(/<p data-i18n="(?:listings|investors)\.detail\.cta_text">[^<]*<\/p>/,
+                    '<p data-i18n="rz.cta.text">Odhad ceny je zdarma a nezávazný. Ozvu se obvykle do 24 hodin.</p>')
+                .replace(escapeHtml('Mám zájem o prohlídku: ' + l.title), escapeHtml('Mám podobnou nemovitost jako ' + l.title + ' a zajímá mě odhad ceny.'))
+                .replace(' data-i18n-prefill="listings.detail.form_prefill"', '');
+        }
         const out = path.join(dir, 'index.html');
-        fs.writeFileSync(out, html);
+        fs.writeFileSync(out, vystup);
         written.push(out);
         console.log(`  → ${cfg.outputBase}/${l.slug}/index.html  (${l.gallery.length} photo${l.gallery.length === 1 ? '' : 's'})`);
     }
@@ -2214,7 +2229,8 @@ function build() {
                         const prumer = Math.round(sDaty.reduce((a, b) => a + b, 0) / sDaty.length);
                         doba = `, průměrně ${dobaProdeje(prumer)}`;
                     }
-                    souhrn = `<span class="listing-divider-souhrn">${escapeHtml(kolik + doba)}</span>`;
+                    souhrn = `<span class="listing-divider-souhrn">${escapeHtml(kolik + doba)}</span>`
+                        + ' <a class="listing-divider-odkaz" href="/realizace" data-i18n="rz.divider.link">Všechny realizace →</a>';
                 }
                 // „Již není v nabídce" by u rezervované nemovitosti nebyla pravda —
                 // porad je nabizena, jen je zadana. Popisek se proto lisi podle
