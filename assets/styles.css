@@ -3770,3 +3770,13 @@ mark.doplnit { background: #ffe066; color: #5a4300; padding: 1px 6px; border-rad
 
 .listing-divider-odkaz { margin-left: 10px; font-weight: 600; color: var(--accent-text); text-decoration: none; white-space: nowrap; }
 .listing-divider-odkaz:hover { text-decoration: underline; }
+
+/* Sekce s popisem a cenou pod úvodní fotkou. Obecné „section“ má 100 px nahoře,
+   k tomu drobečky a mřížka — dohromady skoro 200 px prázdna. */
+section.listing-detail-section { padding: 16px 0 72px; }
+.listing-detail-section nav.breadcrumbs { padding: 16px 0 0; }
+.listing-detail-section .listing-detail-grid { padding-top: 28px; }
+@media (max-width: 900px) {
+    section.listing-detail-section { padding: 8px 0 48px; }
+    .listing-detail-section .listing-detail-grid { padding-top: 20px; }
+}
