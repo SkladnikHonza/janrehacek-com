@@ -913,6 +913,9 @@ function renderDoplnit(html) {
     });
 }
 
+// Průměrná doba prodeje podle Honzy (10. 12. 2026), dokud chybí data u všech realizací.
+const PRUMER_PRODEJE_DNU = 25;
+
 const REALIZACE_CASTI = ['Výchozí stav', 'Co jsme udělali', 'Výsledek'];
 const REALIZACE_KLICE = ['rz.step.start', 'rz.step.work', 'rz.step.result'];
 
@@ -986,15 +989,17 @@ function buildRealizace(listings, cardTpl) {
         .filter((l) => (videno.has(l.slug) ? false : videno.add(l.slug)));
     const plocha = uzavrene.reduce((a, l) => a + (areaNumber(l) || 0), 0);
     const sDaty = uzavrene.map(dnuNaTrhu).filter((d) => d !== null);
+    // Dokud nemají všechny realizace vyplněná data „nabidnuto:“ a „prodano:“,
+    // platí průměr, který uvedl Honza (10. 12. 2026). Jakmile data budou
+    // u všech, spočítá se sám.
     const prumer = sDaty.length === uzavrene.length && sDaty.length
         ? dobaProdeje(Math.round(sDaty.reduce((a, b) => a + b, 0) / sDaty.length))
-        : null;
+        : `za ${PRUMER_PRODEJE_DNU} ${pluralCz(PRUMER_PRODEJE_DNU, 'den', 'dny', 'dní')}`;
     const cisla = [
         [String(uzavrene.length), pluralCz(uzavrene.length, 'prodaná nemovitost', 'prodané nemovitosti', 'prodaných nemovitostí'), 'rz.stat.count'],
         [`${plocha.toLocaleString('cs-CZ')} m²`, 'v předaných bytech a domech', 'rz.stat.area'],
         prumer ? [prumer.replace(/^za /, ''), 'průměrně od nabídky po podpis', 'rz.stat.time'] : ['<mark class="doplnit">DOPLNIT</mark>', 'průměrná doba prodeje (pole „nabidnuto:“ a „prodano:“)', ''],
     ];
-    if (!prumer) doplnitPocet++;
     const karty = uzavrene.map((l) => {
         const casti = parsePribeh(l.realizace_pribeh);
         const vytah = (casti['Výsledek'] || casti['Co jsme udělali'] || '').split(/\n\s*\n/)[0] || '[DOPLNIT: jedna věta, jak to dopadlo]';
