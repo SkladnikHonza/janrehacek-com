@@ -23,6 +23,11 @@ cover_is_visualization: false
 info_extra:
   Úložný prostor navíc: Mandlovna 11 m² (dlouhodobý pronájem)
   Financování: Možnost hypotečního úvěru
+realizace:
+  role: "[DOPLNIT: prodej pro majitele / vlastní investice]"
+  vysledek: "Prodáno [DOPLNIT: za kolik týdnů]"
+  citace: "[DOPLNIT: věta od kupujícího nebo prodávajícího — jen s jeho souhlasem]"
+  citace_autor: "[DOPLNIT: jméno, např. Petr N., kupující]"
 ---
 
 ## O této nemovitosti
@@ -56,3 +61,16 @@ K dispozici je možnost financování hypotečním úvěrem. Pokud hledáte pros
 - Úložný prostor navíc: Mandlovna 11 m² (dlouhodobý pronájem)
 - Lokalita: Ostrava-Poruba, kompletní občanská vybavenost
 - Financování: Možnost hypotečního úvěru
+
+## Příběh realizace
+
+### Výchozí stav
+Byt 4+1 (80 m²) v přízemí panelového domu v Ostravě-Porubě. Rekonstrukci (kuchyň, koupelna, podlahy, dveře) udělal **předchozí majitel** před několika lety. K bytu patřila možnost převzít pronájem mandlovny 11 m².
+
+[DOPLNIT: proč se prodávalo a co bylo na začátku potřeba vyřešit — cena, papíry, stav]
+
+### Co jsme udělali
+[DOPLNIT: např. nové fotky, prezentace pro rodiny s dětmi, mandlovna jako bonus navíc, počet prohlídek, vyjednání ceny, hypotéka kupujícího]
+
+### Výsledek
+[DOPLNIT: prodáno za X týdnů, za kolik % z nabídkové ceny, komu (rodina, investor)]

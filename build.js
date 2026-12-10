@@ -43,7 +43,7 @@ const TEMPLATES_DIR = path.join(ROOT, '_templates');
 const SITEMAP_PATH = path.join(ROOT, 'sitemap.xml');
 const HOMEPAGE_PATH = path.join(ROOT, 'index.html');
 const DIST_DIR = path.join(ROOT, 'dist');
-const GENERATED_DIRS = ['nabidka', 'investors'];   // wiped and regenerated on every build
+const GENERATED_DIRS = ['nabidka', 'investors', 'realizace'];   // wiped and regenerated on every build
 const SITE_URL = 'https://www.janrehacek.com';
 
 const TYPES = ['pronajem', 'prodej', 'investicni'];   // recognized listing categories
@@ -58,7 +58,10 @@ const VARIANT_DIR = '_nahled';
 const VARIANTS = { 800: 72, 320: 70 };
 
 // Frontmatter keys that may hold a map (indented "key: value" lines under them).
-const MAP_FIELDS = new Set(['info_extra', 'investment_case']);
+// Fotky stavu PŘED (realizace): pred-01.jpg, pred-kuchyne.jpg … — mimo galerii.
+const PRED_NAME = /^pred[-_]/i;
+
+const MAP_FIELDS = new Set(['info_extra', 'investment_case', 'realizace']);
 
 const AVAILABLE = new Set(['nova', 'aktivni']);      // counted as "aktivní / aktuální"
 const CLOSED = new Set(['prodano', 'pronajato']);    // noindex + left out of sitemap
@@ -173,6 +176,8 @@ const SECTION_ALIASES = {
     'Investiční záměr':       'investment_intent',
     'Stav nemovitosti':       'state_description',
     'Investiční potenciál':   'investment_case_md',  // markdown body fallback if frontmatter map absent
+    // Realizace (NÁVRH): příběh prodané/pronajaté nemovitosti, ### Výchozí stav / ### Co jsme udělali / ### Výsledek
+    'Příběh realizace':       'realizace_pribeh',
 };
 
 // ===== HELPERS =====
@@ -897,6 +902,233 @@ function renderCard(l, cardTpl) {
     });
 }
 
+// ===== NÁVRH: VIDEO, SDÍLENÍ, PODOBNÉ NABÍDKY, REALIZACE =====
+
+/** [DOPLNIT: …] v textu → žlutě zvýrazněné místo, které musí Honza vyplnit. */
+let doplnitPocet = 0;
+function renderDoplnit(html) {
+    return html.replace(/\[DOPLNIT:?\s*([^\]]*)\]/g, (_, co) => {
+        doplnitPocet++;
+        return `<mark class="doplnit">DOPLNIT${co ? ': ' + co : ''}</mark>`;
+    });
+}
+
+function youtubeId(url) {
+    const m = String(url).match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([\w-]{11})/);
+    return m ? m[1] : null;
+}
+
+/** Video prohlídka / dron. Přehrávač se načte až po kliknutí (youtube-nocookie),
+ *  takže stránka nezpomalí a YouTube nic nesleduje, dokud člověk nechce. */
+function renderVideo(l) {
+    if (!l.video) return '';
+    const popis = escapeHtml(l.video_popis || 'Projděte si nemovitost, jako byste byli na prohlídce.');
+    let prehravac;
+    if (l.video === 'navrh') {
+        prehravac = `            <div class="video-ram video-navrh">
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="video-navrh-text">Sem přijde video prohlídka nebo záběr z dronu.<br><mark class="doplnit">DOPLNIT: odkaz na YouTube do pole „video:“ v info.md</mark></span>
+            </div>`;
+        doplnitPocet++;
+    } else {
+        const id = youtubeId(l.video);
+        if (!id) return '';
+        prehravac = `            <button type="button" class="video-ram" data-youtube="${id}" aria-label="Přehrát video">
+                <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
+                <span class="video-play" aria-hidden="true">▶</span>
+            </button>`;
+    }
+    return `<section class="video-sekce">
+    <div class="container">
+        <h2 class="section-title">Video prohlídka</h2>
+        <p class="video-popis">${popis}</p>
+${prehravac}
+    </div>
+</section>`;
+}
+
+/** Sdílení: WhatsApp, e-mail, kopírovat odkaz; na mobilu nativní „Sdílet“. */
+function renderSdileni(l, canonical) {
+    const text = `${l.title} — ${l.price}`;
+    const wa = `https://wa.me/?text=${encodeURIComponent(text + '\n' + canonical)}`;
+    const mail = `mailto:?subject=${encodeURIComponent(l.title)}&body=${encodeURIComponent(text + '\n\n' + canonical)}`;
+    return `
+                <div class="sdileni" data-url="${escapeHtml(canonical)}" data-titulek="${escapeHtml(l.title)}">
+                    <span class="sdileni-popis">Poslat dál:</span>
+                    <button type="button" class="sdileni-btn sdileni-nativni" hidden>Sdílet</button>
+                    <a class="sdileni-btn" href="${escapeHtml(wa)}" target="_blank" rel="noopener">WhatsApp</a>
+                    <a class="sdileni-btn" href="${escapeHtml(mail)}">E-mail</a>
+                    <button type="button" class="sdileni-btn sdileni-kopirovat">Kopírovat odkaz</button>
+                </div>`;
+}
+
+/** Podobné nabídky pod detailem: stejný druh, nejdřív volné, nejdřív stejné město. */
+function renderPodobne(l, listings, cardTpl) {
+    const mesto = cityOf(l);
+    const kandidati = listings.filter((x) => x.slug !== l.slug && !x.skryto && AVAILABLE.has(x.status)
+        && (l.type === 'investicni' ? x.type === 'investicni' : x.type !== 'investicni'));
+    const skore = (x) => (x.type === l.type ? 2 : 0) + (cityOf(x) === mesto ? 1 : 0);
+    const vyber = kandidati.sort((a, b) => skore(b) - skore(a)).slice(0, 3);
+    if (!vyber.length) return '';
+    const nadpis = CLOSED.has(l.status) ? 'Aktuálně v nabídce' : 'Mohlo by vás zajímat';
+    return `<section class="podobne-sekce">
+    <div class="container">
+        <h2 class="section-title">${nadpis}</h2>
+        <div class="listing-grid">
+${vyber.map((x) => renderCard(x, cardTpl)).join('\n')}
+        </div>
+    </div>
+</section>`;
+}
+
+const REALIZACE_CASTI = ['Výchozí stav', 'Co jsme udělali', 'Výsledek'];
+
+function parsePribeh(text) {
+    const casti = {};
+    for (const kus of String(text || '').split(/^###\s+/m).slice(1)) {
+        const [nadpis, ...zbytek] = kus.split('\n');
+        casti[nadpis.trim()] = zbytek.join('\n').trim();
+    }
+    return casti;
+}
+
+function odstavce(text) {
+    return text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+        .map((p) => `<p>${renderDoplnit(renderInline(p))}</p>`).join('');
+}
+
+/** Fakta realizace do štítků: role, výsledek („Prodáno za 4 týdny“), délka prací. */
+function realizaceFakta(l) {
+    const r = l.realizace || {};
+    const fakta = [];
+    if (r.role) fakta.push(r.role);
+    const doba = dobaProdeje(dnuNaTrhu(l));
+    if (doba) fakta.push(`${l.status === 'pronajato' ? 'Pronajato' : 'Prodáno'} ${doba}`);
+    else if (r.vysledek) fakta.push(r.vysledek);
+    if (r.prace) fakta.push(r.prace);
+    return fakta.map((f) => renderDoplnit(escapeHtml(f).replace(/\[DOPLNIT[^\]]*\]/g, (m) => m)));
+}
+
+/** Blok „Jak to proběhlo“ na detailu uzavřené nabídky. */
+function renderRealizaceBlok(l) {
+    if (!CLOSED.has(l.status) || !l.realizace_pribeh) return '';
+    const casti = parsePribeh(l.realizace_pribeh);
+    const sloupce = REALIZACE_CASTI.map((nazev, i) => `
+            <div class="realizace-krok">
+                <div class="realizace-krok-cislo">${i + 1}</div>
+                <h3>${nazev}</h3>
+                ${odstavce(casti[nazev] || '[DOPLNIT]')}
+            </div>`).join('');
+    const pred = l.pred[0] ? imgUrl(l, l.pred[0]) : null;
+    const po = l.cover ? imgUrl(l, l.cover) : null;
+    const srovnani = `
+        <div class="realizace-srovnani">
+            <figure>${pred ? `<img src="${pred}" alt="Stav před" loading="lazy">` : '<div class="realizace-chybi"><mark class="doplnit">DOPLNIT: fotka „před“ (soubor pred-01.jpg)</mark></div>'}<figcaption>Před</figcaption></figure>
+            <figure>${po ? `<img src="${po}" alt="Stav po" loading="lazy">` : ''}<figcaption>Po</figcaption></figure>
+        </div>`;
+    if (!pred) doplnitPocet++;
+    const r = l.realizace || {};
+    const citace = r.citace ? `
+        <blockquote class="realizace-citace">„${renderDoplnit(escapeHtml(r.citace))}“<cite>${renderDoplnit(escapeHtml(r.citace_autor || ''))}</cite></blockquote>` : '';
+    return `<section class="realizace-blok">
+    <div class="container">
+        <div class="section-eyebrow">Realizace</div>
+        <h2 class="section-title">Jak to proběhlo</h2>
+        <div class="realizace-fakta">${realizaceFakta(l).map((f) => `<span>${f}</span>`).join('')}</div>${srovnani}
+        <div class="realizace-kroky">${sloupce}
+        </div>${citace}
+        <div class="realizace-zpet"><a href="/realizace">← Všechny realizace</a></div>
+    </div>
+</section>`;
+}
+
+/** Stránka /realizace — uzavřené nabídky jako důkaz, ne jako archiv inzerátů. */
+function buildRealizace(listings, cardTpl) {
+    // Stejný byt bývá v prodeji i v investicích — na realizacích jen jednou.
+    const videno = new Set();
+    const uzavrene = listings
+        .filter((l) => CLOSED.has(l.status) && !l.skryto)
+        .sort((a, b) => (a.type === 'prodej' ? -1 : 1) - (b.type === 'prodej' ? -1 : 1))
+        .filter((l) => (videno.has(l.slug) ? false : videno.add(l.slug)));
+    const plocha = uzavrene.reduce((a, l) => a + (areaNumber(l) || 0), 0);
+    const sDaty = uzavrene.map(dnuNaTrhu).filter((d) => d !== null);
+    const prumer = sDaty.length === uzavrene.length && sDaty.length
+        ? dobaProdeje(Math.round(sDaty.reduce((a, b) => a + b, 0) / sDaty.length))
+        : null;
+    const cisla = [
+        [String(uzavrene.length), pluralCz(uzavrene.length, 'prodaná nemovitost', 'prodané nemovitosti', 'prodaných nemovitostí')],
+        [`${plocha.toLocaleString('cs-CZ')} m²`, 'v předaných bytech a domech'],
+        prumer ? [prumer.replace(/^za /, ''), 'průměrně od nabídky po podpis'] : ['<mark class="doplnit">DOPLNIT</mark>', 'průměrná doba prodeje (pole „nabidnuto:“ a „prodano:“)'],
+    ];
+    if (!prumer) doplnitPocet++;
+    const karty = uzavrene.map((l) => {
+        const casti = parsePribeh(l.realizace_pribeh);
+        const vytah = (casti['Výsledek'] || casti['Co jsme udělali'] || '').split(/\n\s*\n/)[0] || '[DOPLNIT: jedna věta, jak to dopadlo]';
+        const img = cardImage(l);
+        return `            <a href="${listingUrl(l)}#realizace" class="realizace-karta">
+                <div class="realizace-karta-foto"><img src="${img.src}"${img.srcset} alt="${escapeHtml(l.title)}" loading="lazy" decoding="async"${img.dims}>
+                    <span class="realizace-karta-stitek">${l.status === 'pronajato' ? 'Pronajato' : 'Prodáno'}</span></div>
+                <div class="realizace-karta-telo">
+                    <div class="listing-card-location">${escapeHtml(l.location_short)}</div>
+                    <h3>${escapeHtml(l.title)}</h3>
+                    <div class="realizace-fakta">${realizaceFakta(l).map((f) => `<span>${f}</span>`).join('')}</div>
+                    <p>${renderDoplnit(renderInline(vytah))}</p>
+                    <span class="listing-card-link">Celý příběh →</span>
+                </div>
+            </a>`;
+    }).join('\n');
+
+    let html = readTemplate('listing-index.html');
+    const zacatek = html.indexOf('<main id="obsah">');
+    const konec = html.indexOf('</main>');
+    const telo = `<main id="obsah">
+
+<header class="page-header">
+    <div class="container">
+        <div class="page-header-eyebrow">Realizace</div>
+        <h1>Co už máme <em>za sebou.</em></h1>
+        <p class="page-header-text">Byty a domy, které jsme prodali nebo pronajali. U každé najdete, v jakém stavu nemovitost byla, co jsme s ní udělali a jak to dopadlo.</p>
+        <div class="realizace-cisla">
+${cisla.map(([c, p]) => `            <div><strong>${c}</strong><span>${p}</span></div>`).join('\n')}
+        </div>
+    </div>
+</header>
+
+<section class="listings-section">
+    <div class="container">
+        <div class="realizace-mrizka">
+${karty}
+        </div>
+    </div>
+</section>
+
+<section class="listing-cta-block">
+    <div class="container">
+        <div class="section-eyebrow">Máte podobnou nemovitost?</div>
+        <h2>Řeknu vám, kolik za ni dostanete a&nbsp;jak rychle.</h2>
+        <p>Odhad ceny je zdarma a nezávazný. Ozvu se obvykle do 24 hodin.</p>
+        <p><a href="/odhad-ceny" class="btn btn-primary">Odhad ceny zdarma</a> &nbsp; <a href="/investors" class="btn btn-outline">Aktuální investice</a></p>
+    </div>
+</section>
+
+`;
+    html = html.slice(0, zacatek) + telo + html.slice(konec);
+    html = renderTemplate(html, {
+        page_title: 'Realizace — prodané a pronajaté nemovitosti | Jan Řeháček',
+        meta_description: `Prodané a pronajaté byty a domy na Ostravsku a Karvinsku: výchozí stav, co se udělalo a jak to dopadlo.`,
+        canonical: SITE_URL + '/realizace',
+    });
+    // Návrh: zatím mimo vyhledávače.
+    html = html.replace('<meta name="description"', '<meta name="robots" content="noindex, follow">\n<meta name="description"');
+    html = html.replace(' class="active" data-i18n="nav.listings"', ' data-i18n="nav.listings"')
+        .replace('<li><a href="/references" data-i18n="nav.testimonials">Reference</a></li>',
+                 '<li><a href="/realizace" class="active">Realizace</a></li>\n            <li><a href="/references" data-i18n="nav.testimonials">Reference</a></li>');
+    const dir = path.join(ROOT, 'realizace');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), html);
+    console.log(`  → realizace/index.html  (${uzavrene.length} realizací)`);
+}
+
 // ===== DETAIL-PAGE PIECES =====
 
 /** Parent pages of a listing, shared by visible breadcrumbs and JSON-LD. */
@@ -1255,7 +1487,8 @@ function readListing(type, slug, errors) {
 
     const vsechny = listImages(slug, type);
     const pudorysy = vsechny.filter((f) => PUDORYS_NAME.test(f));
-    const images = vsechny.filter((f) => !PUDORYS_NAME.test(f));
+    const pred = vsechny.filter((f) => PRED_NAME.test(f));
+    const images = vsechny.filter((f) => !PUDORYS_NAME.test(f) && !PRED_NAME.test(f));
     const cover = findCover(images);
 
     if (data.type && data.type !== type) {
@@ -1322,6 +1555,13 @@ function readListing(type, slug, errors) {
         // Poznamka pod pudorysem. Pouziva se, kdyz se plocha na vykresu lisi
         // od smluvni — vykres byva prekresleny a neni meritkem.
         pudorys_note: str(data.pudorys_note),
+        // Video prohlídka nebo let dronem — odkaz na YouTube (NÁVRH).
+        // Hodnota "navrh" ukáže jen zástupný blok pro náhled.
+        video: str(data.video),
+        video_popis: str(data.video_popis),
+        // Realizace (NÁVRH): krátká fakta do karty a hlavičky příběhu.
+        realizace: data.realizace || null,
+        realizace_pribeh: sections.realizace_pribeh || '',
         investment_case: data.investment_case || null,
         description:        sections.description || '',
         highlights:         sections.highlights || '',
@@ -1331,6 +1571,7 @@ function readListing(type, slug, errors) {
         cover,
         gallery: images,
         pudorysy,
+        pred,
     };
 }
 
@@ -1888,6 +2129,10 @@ function build() {
             form_title: escapeHtml(l.title),
             form_message: escapeHtml('Mám zájem o prohlídku: ' + l.title),
             pudorysy: renderPudorysy(l),
+            video: renderVideo(l),
+            sdileni: renderSdileni(l, canonical),
+            podobne: renderPodobne(l, listings, cardTpl),
+            realizace_blok: renderRealizaceBlok(l),
             mapa: renderMapa(l),
             status_ribbon: isInvest ? '' : statusRibbon,
             cover_watermark_class: l.cover_is_visualization ? ' has-watermark' : '',
@@ -1925,6 +2170,9 @@ function build() {
         written.push(out);
         console.log(`  → ${cfg.outputBase}/${l.slug}/index.html  (${l.gallery.length} photo${l.gallery.length === 1 ? '' : 's'})`);
     }
+
+    buildRealizace(listings, cardTpl);
+    if (doplnitPocet) console.warn(`  ⚠ NÁVRH: ${doplnitPocet}× „DOPLNIT“ — tahle verze nesmí na ostrý web`);
 
     // Available (nova/aktivni) counts per type — the "X aktivních nabídek" labels on /nabidka.
     const availableOf = (ls) => ls.filter(l => AVAILABLE.has(l.status));

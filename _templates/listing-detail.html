@@ -99,6 +99,9 @@
     </div>
 </section>
 
+<div id="realizace"></div>
+{{realizace_blok}}
+
 <section>
     <div class="container">
         {{breadcrumbs}}
@@ -115,7 +118,7 @@
                 <div class="listing-info-cta">
                     <a href="/contact" class="btn btn-primary" data-i18n="listings.detail.cta_interest">Mám zájem o tuto nabídku</a>
                     <a href="/contact" class="btn btn-outline" data-i18n="listings.detail.cta_tour">Domluvit prohlídku</a>
-                </div>
+                </div>{{sdileni}}
             </aside>
         </div>{{crosslink}}
     </div>
@@ -137,9 +140,13 @@
     </div>
 </section>
 
+{{video}}
+
 {{pudorysy}}
 
 {{mapa}}
+
+{{podobne}}
 
 <section class="listing-cta-block" id="mam-zajem">
     <div class="container">
@@ -247,6 +254,7 @@
 <script src="/assets/script.js" defer></script>
 <script src="/assets/listings-i18n.js" defer></script>
 <script src="/assets/poptavka.js" defer></script>
+<script src="/assets/sdileni.js" defer></script>
     <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

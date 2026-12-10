@@ -21,6 +21,10 @@ cover_is_visualization: false
 info_extra:
   Zahrada: 308 m²
   Obsazenost: Dlouhodobě pronajato
+realizace:
+  role: "[DOPLNIT: prodej pro majitele / vlastní investice]"
+  vysledek: "Prodáno [DOPLNIT: za kolik týdnů]"
+  prace: "Prodáno i s nájemníkem"
 ---
 
 ## O této nemovitosti
@@ -43,3 +47,14 @@ Byt nabízí velmi praktické dispoziční řešení vhodné jak pro rodinné by
 - Obsazenost: Dlouhodobě pronajato
 - Čistý nájemní výnos: 10 900 Kč / měsíc
 - Převod do osobního vlastnictví: Možný
+
+## Příběh realizace
+
+### Výchozí stav
+Družstevní byt 3+kk (69 m²) po rekonstrukci v Ostravě-Michálkovicích se zahradou, dlouhodobě pronajatý s čistým příjmem 10 900 Kč měsíčně a s možností budoucího převodu do osobního vlastnictví.
+
+### Co jsme udělali
+[DOPLNIT: jak se prodával družstevní podíl, co bylo potřeba ohlídat (souhlas družstva, převod)]
+
+### Výsledek
+[DOPLNIT: prodáno za X týdnů investorovi]

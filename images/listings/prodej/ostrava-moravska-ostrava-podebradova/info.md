@@ -29,6 +29,8 @@ info_extra:
   Dům: Cihlový, s vnitroblokem
   Podlahy: Laminát a původní parkety
   Dostupnost centra: Pěšky
+realizace:
+  role: "[DOPLNIT: prodej pro majitele / vlastní investice]"
 ---
 
 ## O této nemovitosti
@@ -52,3 +54,14 @@ Lokalita je silná stránka nabídky. Z Poděbradovy se do centra Ostravy dostan
 - Koupelna: Sprchový kout, místo pro pračku
 - Lokalita: Ostrava, Moravská Ostrava, ul. Poděbradova
 - Dostupnost centra: Pěšky
+
+## Příběh realizace
+
+### Výchozí stav
+Byt 2+kk (38 m²) v cihlovém domě na Poděbradově v centru Ostravy, se sklepem 13 m² a parkovacím stáním ve vnitrobloku. Menší pokoj si zachoval původní parkety, kuchyňský kout bylo potřeba teprve vymyslet.
+
+### Co jsme udělali
+[DOPLNIT: jak se byt prezentoval — důraz na parkování v centru, půdorys s návrhem kuchyně, prohlídky]
+
+### Výsledek
+Od zveřejnění nabídky (18. 10. 2026) po prodej (10. 12. 2026) uběhlo osm týdnů. [DOPLNIT: komu se prodalo a za jakou cenu vůči nabídce, pokud to chceš ukazovat]

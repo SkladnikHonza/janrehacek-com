@@ -23,6 +23,9 @@ cover_is_visualization: false
 info_extra:
   Roční výnos (pronájem): až 7,28 %
   Správa nemovitosti: Možnost externí profesionální správy
+realizace:
+  role: "[DOPLNIT: prodej pro majitele / vlastní investice]"
+  vysledek: "Prodáno [DOPLNIT: za kolik týdnů]"
 ---
 
 ## O této nemovitosti
@@ -45,3 +48,14 @@ Karviná navíc v posledních letech přitahuje stále větší pozornost invest
 - Vlastnictví: Osobní
 - Roční výnos při pronájmu: až 7,28 %
 - Správa nemovitosti: Možnost externí profesionální správy
+
+## Příběh realizace
+
+### Výchozí stav
+Byt 3+1 (56 m²) v 5. patře panelového domu v Karviné – Ráj, ve velmi dobrém stavu. Nabízel se k bydlení i jako investice s výnosem z nájmu až 7,28 % ročně.
+
+### Co jsme udělali
+[DOPLNIT: např. výpočet výnosu pro investory, nabídka správy přes externí firmu, oslovení investorů z databáze]
+
+### Výsledek
+[DOPLNIT: prodáno za X týdnů — investorovi, nebo do vlastního bydlení?]

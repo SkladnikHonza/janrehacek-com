@@ -3724,3 +3724,64 @@ select:-webkit-autofill {
     margin-top: 14px; font-size: 13px; line-height: 1.6;
     color: var(--text-muted); max-width: 70ch;
 }
+
+/* ===== NÁVRH: sdílení, video, podobné nabídky, realizace ===== */
+mark.doplnit { background: #ffe066; color: #5a4300; padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: .9em; }
+
+.sdileni { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.sdileni-popis { font-size: 13px; color: var(--text-muted); margin-right: 4px; }
+.sdileni-btn { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text); text-decoration: none; cursor: pointer; }
+.sdileni-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+
+.video-sekce { padding: 64px 0 24px; }
+.video-popis { color: var(--text-muted); margin: -8px 0 22px; }
+.video-ram { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: var(--radius); overflow: hidden; background: var(--bg-dark); cursor: pointer; }
+.video-ram img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--bg-dark); display: grid; place-items: center; font-size: 28px; padding-left: 5px; }
+.video-navrh { display: flex; flex-direction: column; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, #1b1e24, #1b1e24 14px, #22262d 14px, #22262d 28px); cursor: default; }
+.video-navrh .video-play { position: static; margin: 0 0 14px; }
+.video-navrh-text { color: #fff; text-align: center; line-height: 1.7; font-size: 15px; display: flex; flex-direction: column; align-items: center; }
+
+.podobne-sekce { padding: 72px 0 24px; }
+
+.realizace-blok { padding: 64px 0 32px; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+.realizace-fakta { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 26px; }
+.realizace-fakta span { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(212,165,116,.15); color: var(--accent-text); }
+.realizace-srovnani { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 36px; }
+.realizace-srovnani figure { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; background: var(--bg); }
+.realizace-srovnani img { width: 100%; height: 100%; object-fit: cover; }
+.realizace-srovnani figcaption { position: absolute; left: 14px; top: 14px; background: rgba(15,17,21,.75); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+.realizace-chybi { height: 100%; display: grid; place-items: center; border: 2px dashed var(--border-strong); border-radius: var(--radius); padding: 20px; text-align: center; }
+.realizace-kroky { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.realizace-krok { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.realizace-krok-cislo { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-dark); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+.realizace-krok h3 { font-size: 18px; margin-bottom: 10px; }
+.realizace-krok p { color: var(--text-muted); line-height: 1.65; margin-bottom: 10px; }
+.realizace-citace { margin: 32px 0 0; padding: 22px 26px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 var(--radius) var(--radius) 0; font-size: 17px; line-height: 1.6; }
+.realizace-citace cite { display: block; margin-top: 10px; font-style: normal; font-size: 14px; color: var(--text-muted); }
+.realizace-zpet { margin-top: 26px; font-weight: 600; }
+.realizace-zpet a { color: var(--accent-text); text-decoration: none; }
+
+.realizace-cisla { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.realizace-cisla div { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 22px; min-width: 180px; }
+.realizace-cisla strong { display: block; font-size: 26px; font-family: 'Geist', sans-serif; margin-bottom: 4px; }
+.realizace-cisla span { font-size: 13px; color: var(--text-muted); }
+.realizace-mrizka { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.realizace-karta { display: grid; grid-template-columns: 220px 1fr; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; transition: box-shadow .2s, transform .2s; }
+.realizace-karta:hover { box-shadow: 0 12px 30px rgba(15,17,21,.08); transform: translateY(-2px); }
+.realizace-karta-foto { position: relative; }
+.realizace-karta-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.realizace-karta-stitek { position: absolute; left: 12px; top: 12px; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.realizace-karta-telo { padding: 20px 22px; }
+.realizace-karta-telo h3 { font-size: 17px; line-height: 1.35; margin: 4px 0 8px; }
+.realizace-karta-telo .realizace-fakta { margin: 0 0 10px; }
+.realizace-karta-telo p { color: var(--text-muted); font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+
+@media (max-width: 900px) {
+    .realizace-kroky, .realizace-mrizka { grid-template-columns: 1fr; }
+    .realizace-karta { grid-template-columns: 1fr; }
+    .realizace-karta-foto { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 600px) {
+    .realizace-srovnani { grid-template-columns: 1fr; }
+}

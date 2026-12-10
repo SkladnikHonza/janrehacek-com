@@ -22,6 +22,9 @@ info_extra:
   Garáže: 3
   Cena za m²: 32 000 Kč
   Prohlášení vlastníka: Připraveno
+# NÁVRH: video prohlídka / dron — sem přijde odkaz na YouTube
+video: navrh
+video_popis: "Dům z výšky i zevnitř — záběr z dronu a průchod všemi šesti byty."
 ---
 
 ## O této nemovitosti

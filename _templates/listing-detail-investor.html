@@ -96,6 +96,9 @@
     </div>
 </section>
 
+<div id="realizace"></div>
+{{realizace_blok}}
+
 <section class="listing-gallery-section">
     <div class="container">
 {{gallery_items}}
@@ -115,7 +118,7 @@
 
                 <div class="listing-info-cta">
                     {{cta_button}}
-                </div>
+                </div>{{sdileni}}
             </aside>
         </div>{{crosslink}}
     </div>
@@ -129,9 +132,13 @@
 
 {{state_section}}
 
+{{video}}
+
 {{pudorysy}}
 
 {{mapa}}
+
+{{podobne}}
 
 <section class="listing-cta-block" id="mam-zajem">
     <div class="container">
@@ -236,6 +243,7 @@
 <script src="/assets/script.js" defer></script>
 <script src="/assets/listings-i18n.js" defer></script>
 <script src="/assets/poptavka.js" defer></script>
+<script src="/assets/sdileni.js" defer></script>
     <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

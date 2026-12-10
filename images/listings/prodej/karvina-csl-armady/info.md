@@ -21,6 +21,10 @@ cover_is_visualization: false
 info_extra:
   Roční výnos (pronájem): 7,28 % p.a.
   Nájemník: Byt je obsazený (okamžitý výnos)
+realizace:
+  role: "[DOPLNIT: prodej pro majitele / vlastní investice]"
+  vysledek: "Prodáno [DOPLNIT: za kolik týdnů]"
+  prace: "Prodáno i s nájemníkem"
 ---
 
 ## O této nemovitosti
@@ -42,3 +46,14 @@ Karviná patří mezi města, která v posledních letech zaznamenávají výraz
 - Obsazenost: Dlouhodobě pronajato
 - Roční výnos při pronájmu: 7,28 % p.a.
 - Lokalita: Naproti lázním, kompletní vybavenost v okolí
+
+## Příběh realizace
+
+### Výchozí stav
+Byt 2+1 (56 m²) po rekonstrukci v osobním vlastnictví, u lázní v Karviné. Byt byl **dlouhodobě pronajatý** — nový majitel měl příjem od prvního dne.
+
+### Co jsme udělali
+[DOPLNIT: kdo dělal rekonstrukci, jak se řešil prodej s nájemníkem v bytě (prohlídky, převod nájemní smlouvy, kauce)]
+
+### Výsledek
+[DOPLNIT: prodáno za X týdnů investorovi; nájemník zůstal]
