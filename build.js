@@ -176,7 +176,7 @@ const SECTION_ALIASES = {
     'Investiční záměr':       'investment_intent',
     'Stav nemovitosti':       'state_description',
     'Investiční potenciál':   'investment_case_md',  // markdown body fallback if frontmatter map absent
-    // Realizace (NÁVRH): příběh prodané/pronajaté nemovitosti, ### Výchozí stav / ### Co jsme udělali / ### Výsledek
+    // Realizace: výsledek prodeje/pronájmu pod nadpisem ### Výsledek
     'Příběh realizace':       'realizace_pribeh',
 };
 
@@ -916,8 +916,6 @@ function renderDoplnit(html) {
 // Průměrná doba prodeje podle Honzy (10. 12. 2026), dokud chybí data u všech realizací.
 const PRUMER_PRODEJE_DNU = 25;
 
-const REALIZACE_CASTI = ['Výchozí stav', 'Co jsme udělali', 'Výsledek'];
-const REALIZACE_KLICE = ['rz.step.start', 'rz.step.work', 'rz.step.result'];
 
 function parsePribeh(text) {
     const casti = {};
@@ -949,12 +947,7 @@ function realizaceFakta(l) {
 function renderRealizaceBlok(l) {
     if (!CLOSED.has(l.status) || !l.realizace_pribeh) return '';
     const casti = parsePribeh(l.realizace_pribeh);
-    const sloupce = REALIZACE_CASTI.map((nazev, i) => `
-            <div class="realizace-krok">
-                <div class="realizace-krok-cislo">${i + 1}</div>
-                <h3 data-i18n="${REALIZACE_KLICE[i]}">${nazev}</h3>
-                ${odstavce(casti[nazev] || '[DOPLNIT]')}
-            </div>`).join('');
+    const vysledek = casti['Výsledek'] ? `\n        <div class="realizace-vysledek">${odstavce(casti['Výsledek'])}</div>` : '';
     // Srovnání před/po jen u nabídek s rekonstrukcí — když jsou ve složce
     // fotky pred-*.jpg. Většina prodejů rekonstrukci nemá, tak se nic neukáže.
     const pred = l.pred[0] ? imgUrl(l, l.pred[0]) : null;
@@ -971,9 +964,7 @@ function renderRealizaceBlok(l) {
     <div class="container">
         <div class="section-eyebrow" data-i18n="rz.eyebrow">Realizace</div>
         <h2 class="section-title" data-i18n="rz.how">Jak to proběhlo</h2>
-        <div class="realizace-fakta">${realizaceFakta(l).map((f) => `<span>${f}</span>`).join('')}</div>${srovnani}
-        <div class="realizace-kroky">${sloupce}
-        </div>${citace}
+        <div class="realizace-fakta">${realizaceFakta(l).map((f) => `<span>${f}</span>`).join('')}</div>${vysledek}${srovnani}${citace}
         <div class="realizace-zpet"><a href="/realizace" data-i18n="rz.back">← Všechny realizace</a></div>
     </div>
 </section>`;
@@ -1002,7 +993,7 @@ function buildRealizace(listings, cardTpl) {
     ];
     const karty = uzavrene.map((l) => {
         const casti = parsePribeh(l.realizace_pribeh);
-        const vytah = (casti['Výsledek'] || casti['Co jsme udělali'] || '').split(/\n\s*\n/)[0] || '[DOPLNIT: jedna věta, jak to dopadlo]';
+        const vytah = (casti['Výsledek'] || '').split(/\n\s*\n/)[0] || '[DOPLNIT: jedna věta, jak to dopadlo]';
         const img = cardImage(l);
         return `            <a href="${listingUrl(l)}#realizace" class="realizace-karta">
                 <div class="realizace-karta-foto"><img src="${img.src}"${img.srcset} alt="${escapeHtml(l.title)}" loading="lazy" decoding="async"${img.dims}>

@@ -10,7 +10,7 @@ var data = {
     "rz.sold": "Predané", "rz.rented": "Prenajaté", "rz.card.link": "Celý príbeh →",
     "rz.cta.eyebrow": "Máte podobnú nehnuteľnosť?", "rz.cta.title": "Poviem vám, koľko za ňu dostanete a&nbsp;ako rýchlo.",
     "rz.cta.text": "Odhad ceny je zadarmo a nezáväzný. Ozvem sa zvyčajne do 24 hodín.", "rz.cta.invest": "Aktuálne investície",
-    "rz.how": "Ako to prebehlo", "rz.step.start": "Východiskový stav", "rz.step.work": "Čo sme urobili", "rz.step.result": "Výsledok",
+    "rz.how": "Ako to prebehlo",
     "rz.before": "Pred", "rz.after": "Po", "rz.back": "← Všetky realizácie",
     "rz.divider.link": "Všetky realizácie →"
   },
@@ -21,7 +21,7 @@ var data = {
     "rz.sold": "Sold", "rz.rented": "Let", "rz.card.link": "Full story →",
     "rz.cta.eyebrow": "Do you own a similar property?", "rz.cta.title": "I’ll tell you how much you can get for it and&nbsp;how fast.",
     "rz.cta.text": "The valuation is free and non-binding. I usually reply within 24 hours.", "rz.cta.invest": "Current investments",
-    "rz.how": "How it went", "rz.step.start": "Starting point", "rz.step.work": "What we did", "rz.step.result": "Result",
+    "rz.how": "How it went",
     "rz.before": "Before", "rz.after": "After", "rz.back": "← All projects",
     "rz.divider.link": "All projects →"
   },
@@ -32,7 +32,7 @@ var data = {
     "rz.sold": "Verkauft", "rz.rented": "Vermietet", "rz.card.link": "Ganze Geschichte →",
     "rz.cta.eyebrow": "Haben Sie eine ähnliche Immobilie?", "rz.cta.title": "Ich sage Ihnen, wie viel Sie dafür bekommen und&nbsp;wie schnell.",
     "rz.cta.text": "Die Preisschätzung ist kostenlos und unverbindlich. Ich melde mich in der Regel innerhalb von 24 Stunden.", "rz.cta.invest": "Aktuelle Investitionen",
-    "rz.how": "So lief es ab", "rz.step.start": "Ausgangslage", "rz.step.work": "Was wir gemacht haben", "rz.step.result": "Ergebnis",
+    "rz.how": "So lief es ab",
     "rz.before": "Vorher", "rz.after": "Nachher", "rz.back": "← Alle Referenzobjekte",
     "rz.divider.link": "Alle Referenzobjekte →"
   },
@@ -43,7 +43,7 @@ var data = {
     "rz.sold": "Vendu", "rz.rented": "Loué", "rz.card.link": "Toute l’histoire →",
     "rz.cta.eyebrow": "Vous avez un bien similaire ?", "rz.cta.title": "Je vous dis combien vous en tirerez et&nbsp;en combien de temps.",
     "rz.cta.text": "L’estimation est gratuite et sans engagement. Je réponds en général sous 24 heures.", "rz.cta.invest": "Investissements actuels",
-    "rz.how": "Comment cela s’est passé", "rz.step.start": "Situation de départ", "rz.step.work": "Ce que nous avons fait", "rz.step.result": "Résultat",
+    "rz.how": "Comment cela s’est passé",
     "rz.before": "Avant", "rz.after": "Après", "rz.back": "← Toutes les réalisations",
     "rz.divider.link": "Toutes les réalisations →"
   },
@@ -54,7 +54,7 @@ var data = {
     "rz.sold": "Venduto", "rz.rented": "Affittato", "rz.card.link": "Tutta la storia →",
     "rz.cta.eyebrow": "Hai un immobile simile?", "rz.cta.title": "Ti dico quanto puoi ricavarne e&nbsp;in quanto tempo.",
     "rz.cta.text": "La stima è gratuita e senza impegno. Di solito rispondo entro 24 ore.", "rz.cta.invest": "Investimenti attuali",
-    "rz.how": "Com’è andata", "rz.step.start": "Situazione di partenza", "rz.step.work": "Cosa abbiamo fatto", "rz.step.result": "Risultato",
+    "rz.how": "Com’è andata",
     "rz.before": "Prima", "rz.after": "Dopo", "rz.back": "← Tutte le realizzazioni",
     "rz.divider.link": "Tutte le realizzazioni →"
   },
@@ -65,7 +65,7 @@ var data = {
     "rz.sold": "Vendido", "rz.rented": "Alquilado", "rz.card.link": "Historia completa →",
     "rz.cta.eyebrow": "¿Tienes un inmueble parecido?", "rz.cta.title": "Te digo cuánto puedes conseguir por él y&nbsp;en cuánto tiempo.",
     "rz.cta.text": "La valoración es gratuita y sin compromiso. Suelo responder en 24 horas.", "rz.cta.invest": "Inversiones actuales",
-    "rz.how": "Cómo fue", "rz.step.start": "Punto de partida", "rz.step.work": "Qué hicimos", "rz.step.result": "Resultado",
+    "rz.how": "Cómo fue",
     "rz.before": "Antes", "rz.after": "Después", "rz.back": "← Todos los proyectos",
     "rz.divider.link": "Todos los proyectos →"
   },
@@ -76,7 +76,7 @@ var data = {
     "rz.sold": "Sprzedane", "rz.rented": "Wynajęte", "rz.card.link": "Cała historia →",
     "rz.cta.eyebrow": "Masz podobną nieruchomość?", "rz.cta.title": "Powiem ci, ile za nią dostaniesz i&nbsp;jak szybko.",
     "rz.cta.text": "Wycena jest bezpłatna i niezobowiązująca. Odpowiadam zwykle w ciągu 24 godzin.", "rz.cta.invest": "Aktualne inwestycje",
-    "rz.how": "Jak to przebiegło", "rz.step.start": "Stan wyjściowy", "rz.step.work": "Co zrobiliśmy", "rz.step.result": "Wynik",
+    "rz.how": "Jak to przebiegło",
     "rz.before": "Przed", "rz.after": "Po", "rz.back": "← Wszystkie realizacje",
     "rz.divider.link": "Wszystkie realizacje →"
   },
@@ -87,7 +87,7 @@ var data = {
     "rz.sold": "Продано", "rz.rented": "Сдано", "rz.card.link": "Вся история →",
     "rz.cta.eyebrow": "У вас похожая недвижимость?", "rz.cta.title": "Скажу, сколько вы за неё получите и&nbsp;как быстро.",
     "rz.cta.text": "Оценка бесплатна и ни к чему не обязывает. Обычно отвечаю в течение 24 часов.", "rz.cta.invest": "Актуальные инвестиции",
-    "rz.how": "Как это было", "rz.step.start": "Исходное состояние", "rz.step.work": "Что мы сделали", "rz.step.result": "Результат",
+    "rz.how": "Как это было",
     "rz.before": "До", "rz.after": "После", "rz.back": "← Все реализации",
     "rz.divider.link": "Все реализации →"
   },
@@ -98,7 +98,7 @@ var data = {
     "rz.sold": "売却済み", "rz.rented": "賃貸済み", "rz.card.link": "詳しく見る →",
     "rz.cta.eyebrow": "似た物件をお持ちですか？", "rz.cta.title": "いくらで、どのくらいの期間で売れるかお伝えします。",
     "rz.cta.text": "価格査定は無料・義務なしです。通常24時間以内にご連絡します。", "rz.cta.invest": "現在の投資物件",
-    "rz.how": "経緯", "rz.step.start": "当初の状態", "rz.step.work": "行ったこと", "rz.step.result": "結果",
+    "rz.how": "経緯",
     "rz.before": "ビフォー", "rz.after": "アフター", "rz.back": "← 実績一覧へ",
     "rz.divider.link": "実績一覧 →"
   },
@@ -109,7 +109,7 @@ var data = {
     "rz.sold": "已售", "rz.rented": "已租", "rz.card.link": "完整故事 →",
     "rz.cta.eyebrow": "您有类似的房产吗？", "rz.cta.title": "我会告诉您能卖多少钱、多快能卖出。",
     "rz.cta.text": "估价免费且无义务。我通常在24小时内回复。", "rz.cta.invest": "当前投资机会",
-    "rz.how": "过程回顾", "rz.step.start": "初始状态", "rz.step.work": "我们做了什么", "rz.step.result": "结果",
+    "rz.how": "过程回顾",
     "rz.before": "之前", "rz.after": "之后", "rz.back": "← 所有案例",
     "rz.divider.link": "所有案例 →"
   }

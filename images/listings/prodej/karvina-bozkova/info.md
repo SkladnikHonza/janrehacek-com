@@ -51,11 +51,5 @@ Karviná navíc v posledních letech přitahuje stále větší pozornost invest
 
 ## Příběh realizace
 
-### Výchozí stav
-Byt 3+1 (56 m²) v 5. patře panelového domu v Karviné – Ráj, ve velmi dobrém stavu. Nabízel se k bydlení i jako investice s výnosem z nájmu až 7,28 % ročně.
-
-### Co jsme udělali
-[DOPLNIT: např. výpočet výnosu pro investory, nabídka správy přes externí firmu, oslovení investorů z databáze]
-
 ### Výsledek
 Byt koupil investor za **2.450.000 Kč** — o 30.000 Kč víc, než byla nabídková cena.

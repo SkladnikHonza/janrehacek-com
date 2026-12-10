@@ -49,11 +49,5 @@ Byt nabízí velmi praktické dispoziční řešení vhodné jak pro rodinné by
 
 ## Příběh realizace
 
-### Výchozí stav
-Družstevní byt 3+kk (69 m²) po rekonstrukci v Ostravě-Michálkovicích se zahradou a s možností budoucího převodu do osobního vlastnictví.
-
-### Co jsme udělali
-[DOPLNIT: jak se prodával družstevní podíl, co bylo potřeba ohlídat (souhlas družstva, převod)]
-
 ### Výsledek
 Byt koupil investor za **3.350.000 Kč**.

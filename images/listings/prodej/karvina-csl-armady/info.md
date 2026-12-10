@@ -48,11 +48,5 @@ Karviná patří mezi města, která v posledních letech zaznamenávají výraz
 
 ## Příběh realizace
 
-### Výchozí stav
-Byt 2+1 (56 m²) po rekonstrukci v osobním vlastnictví, u lázní v Karviné.
-
-### Co jsme udělali
-[DOPLNIT: jak se byt prezentoval a prodával]
-
 ### Výsledek
 Byt koupil investor za **2.250.000 Kč**.

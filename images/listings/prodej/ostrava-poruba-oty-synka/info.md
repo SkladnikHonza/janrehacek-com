@@ -62,13 +62,5 @@ K dispozici je možnost financování hypotečním úvěrem. Pokud hledáte pros
 
 ## Příběh realizace
 
-### Výchozí stav
-Byt 4+1 (80 m²) v přízemí panelového domu v Ostravě-Porubě. Rekonstrukci (kuchyň, koupelna, podlahy, dveře) udělal **předchozí majitel** před několika lety. K bytu patřila možnost převzít pronájem mandlovny 11 m².
-
-[DOPLNIT: proč se prodávalo a co bylo na začátku potřeba vyřešit — cena, papíry, stav]
-
-### Co jsme udělali
-[DOPLNIT: např. nové fotky, prezentace pro rodiny s dětmi, mandlovna jako bonus navíc, počet prohlídek, vyjednání ceny, hypotéka kupujícího]
-
 ### Výsledek
 Byt koupili zájemci do vlastního bydlení za **5.900.000 Kč**.

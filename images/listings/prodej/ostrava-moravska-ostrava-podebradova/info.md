@@ -59,11 +59,5 @@ Lokalita je silná stránka nabídky. Z Poděbradovy se do centra Ostravy dostan
 
 ## Příběh realizace
 
-### Výchozí stav
-Byt 2+kk (38 m²) v cihlovém domě na Poděbradově v centru Ostravy, se sklepem 13 m² a parkovacím stáním ve vnitrobloku. Menší pokoj si zachoval původní parkety, kuchyňský kout bylo potřeba teprve vymyslet.
-
-### Co jsme udělali
-[DOPLNIT: jak se byt prezentoval — důraz na parkování v centru, půdorys s návrhem kuchyně, prohlídky]
-
 ### Výsledek
 Od zveřejnění nabídky (18. 10. 2026) po prodej uběhlo 20 dní. Byt koupil zájemce do vlastního bydlení za **2.690.000 Kč**, tedy za plnou nabídkovou cenu.
