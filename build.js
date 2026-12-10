@@ -1975,6 +1975,7 @@ function buildDist() {
     walk('assets', () => true);
     walk('nabidka', () => true);
     walk('investors', () => true);
+    walk('realizace', () => true);
     walk('images', (name) => PUBLIC_IMG.test(name));
 
     if (unresolved.size) {
