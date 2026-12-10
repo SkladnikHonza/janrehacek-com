@@ -22,8 +22,8 @@ info_extra:
   Zahrada: 308 m²
   Obsazenost: Dlouhodobě pronajato
 realizace:
-  role: "[DOPLNIT: prodej pro majitele / vlastní investice]"
-  vysledek: "Prodáno [DOPLNIT: za kolik týdnů]"
+  kupujici: "Investor"
+  cena_prodeje: "3 350 000 Kč"
   prace: "Prodáno i s nájemníkem"
 ---
 
@@ -57,4 +57,4 @@ Družstevní byt 3+kk (69 m²) po rekonstrukci v Ostravě-Michálkovicích se za
 [DOPLNIT: jak se prodával družstevní podíl, co bylo potřeba ohlídat (souhlas družstva, převod)]
 
 ### Výsledek
-[DOPLNIT: prodáno za X týdnů investorovi]
+Byt i s nájemníkem koupil investor za **3 350 000 Kč**. Nájem běží dál, takže nový majitel má příjem od prvního měsíce.

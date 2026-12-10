@@ -22,8 +22,8 @@ info_extra:
   Roční výnos (pronájem): 7,28 % p.a.
   Nájemník: Byt je obsazený (okamžitý výnos)
 realizace:
-  role: "[DOPLNIT: prodej pro majitele / vlastní investice]"
-  vysledek: "Prodáno [DOPLNIT: za kolik týdnů]"
+  kupujici: "Investor"
+  cena_prodeje: "2 250 000 Kč"
   prace: "Prodáno i s nájemníkem"
 ---
 
@@ -56,4 +56,4 @@ Byt 2+1 (56 m²) po rekonstrukci v osobním vlastnictví, u lázní v Karviné. 
 [DOPLNIT: kdo dělal rekonstrukci, jak se řešil prodej s nájemníkem v bytě (prohlídky, převod nájemní smlouvy, kauce)]
 
 ### Výsledek
-[DOPLNIT: prodáno za X týdnů investorovi; nájemník zůstal]
+Byt i s nájemníkem koupil investor za **2 250 000 Kč**. Nájem běží dál, takže nový majitel má příjem od prvního měsíce.

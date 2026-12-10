@@ -24,10 +24,8 @@ info_extra:
   Úložný prostor navíc: Mandlovna 11 m² (dlouhodobý pronájem)
   Financování: Možnost hypotečního úvěru
 realizace:
-  role: "[DOPLNIT: prodej pro majitele / vlastní investice]"
-  vysledek: "Prodáno [DOPLNIT: za kolik týdnů]"
-  citace: "[DOPLNIT: věta od kupujícího nebo prodávajícího — jen s jeho souhlasem]"
-  citace_autor: "[DOPLNIT: jméno, např. Petr N., kupující]"
+  kupujici: "Do vlastního bydlení"
+  cena_prodeje: "5 900 000 Kč"
 ---
 
 ## O této nemovitosti
@@ -73,4 +71,4 @@ Byt 4+1 (80 m²) v přízemí panelového domu v Ostravě-Porubě. Rekonstrukci 
 [DOPLNIT: např. nové fotky, prezentace pro rodiny s dětmi, mandlovna jako bonus navíc, počet prohlídek, vyjednání ceny, hypotéka kupujícího]
 
 ### Výsledek
-[DOPLNIT: prodáno za X týdnů, za kolik % z nabídkové ceny, komu (rodina, investor)]
+Byt koupili zájemci do vlastního bydlení za **5 900 000 Kč**.

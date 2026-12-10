@@ -24,8 +24,8 @@ info_extra:
   Roční výnos (pronájem): až 7,28 %
   Správa nemovitosti: Možnost externí profesionální správy
 realizace:
-  role: "[DOPLNIT: prodej pro majitele / vlastní investice]"
-  vysledek: "Prodáno [DOPLNIT: za kolik týdnů]"
+  kupujici: "Investor"
+  cena_prodeje: "2 450 000 Kč"
 ---
 
 ## O této nemovitosti
@@ -58,4 +58,4 @@ Byt 3+1 (56 m²) v 5. patře panelového domu v Karviné – Ráj, ve velmi dobr
 [DOPLNIT: např. výpočet výnosu pro investory, nabídka správy přes externí firmu, oslovení investorů z databáze]
 
 ### Výsledek
-[DOPLNIT: prodáno za X týdnů — investorovi, nebo do vlastního bydlení?]
+Byt koupil investor za **2 450 000 Kč** — o 30 000 Kč víc, než byla nabídková cena.

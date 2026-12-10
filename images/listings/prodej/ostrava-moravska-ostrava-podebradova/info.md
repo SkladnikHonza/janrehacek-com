@@ -30,7 +30,8 @@ info_extra:
   Podlahy: Laminát a původní parkety
   Dostupnost centra: Pěšky
 realizace:
-  role: "[DOPLNIT: prodej pro majitele / vlastní investice]"
+  kupujici: "Do vlastního bydlení"
+  cena_prodeje: "2 690 000 Kč"
 ---
 
 ## O této nemovitosti
@@ -64,4 +65,4 @@ Byt 2+kk (38 m²) v cihlovém domě na Poděbradově v centru Ostravy, se sklepe
 [DOPLNIT: jak se byt prezentoval — důraz na parkování v centru, půdorys s návrhem kuchyně, prohlídky]
 
 ### Výsledek
-Od zveřejnění nabídky (18. 10. 2026) po prodej (10. 12. 2026) uběhlo osm týdnů. [DOPLNIT: komu se prodalo a za jakou cenu vůči nabídce, pokud to chceš ukazovat]
+Od zveřejnění nabídky (18. 10. 2026) po prodej (10. 12. 2026) uběhlo osm týdnů. Byt koupil zájemce do vlastního bydlení za **2 690 000 Kč**, tedy za plnou nabídkovou cenu.

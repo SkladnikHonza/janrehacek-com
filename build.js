@@ -937,10 +937,10 @@ function odstavce(text) {
 function realizaceFakta(l) {
     const r = l.realizace || {};
     const fakta = [];
-    if (r.role) fakta.push(r.role);
+    if (r.cena_prodeje) fakta.push(`Prodejní cena ${r.cena_prodeje}`);
+    if (r.kupujici) fakta.push(/invest/i.test(r.kupujici) ? 'Koupil investor' : 'Koupeno do vlastního bydlení');
     const doba = dobaProdeje(dnuNaTrhu(l));
     if (doba) fakta.push(`${l.status === 'pronajato' ? 'Pronajato' : 'Prodáno'} ${doba}`);
-    else if (r.vysledek) fakta.push(r.vysledek);
     if (r.prace) fakta.push(r.prace);
     return fakta.map((f) => renderDoplnit(escapeHtml(f).replace(/\[DOPLNIT[^\]]*\]/g, (m) => m)));
 }
