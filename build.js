@@ -1048,8 +1048,6 @@ ${karty}
         meta_description: `Prodané a pronajaté byty a domy na Ostravsku a Karvinsku: výchozí stav, co se udělalo a jak to dopadlo.`,
         canonical: SITE_URL + '/realizace',
     });
-    // Návrh: zatím mimo vyhledávače.
-    html = html.replace('<meta name="description"', '<meta name="robots" content="noindex, follow">\n<meta name="description"');
     html = html.replace(' class="active" data-i18n="nav.listings"', ' data-i18n="nav.listings"')
         .replace('<a href="/realizace" data-i18n="nav.realizace">', '<a href="/realizace" class="active" data-i18n="nav.realizace">');
     html = html.replace('</body>', '<script src="/assets/realizace-i18n.js" defer></script>\n</body>');
@@ -2110,7 +2108,7 @@ function build() {
     }
 
     buildRealizace(listings, cardTpl);
-    if (doplnitPocet) console.warn(`  ⚠ NÁVRH: ${doplnitPocet}× „DOPLNIT“ — tahle verze nesmí na ostrý web`);
+    if (doplnitPocet) { console.error(`✗ ${doplnitPocet}× „DOPLNIT“ — nevyplněné místo nesmí na ostrý web`); process.exit(1); }
 
     // Available (nova/aktivni) counts per type — the "X aktivních nabídek" labels on /nabidka.
     const availableOf = (ls) => ls.filter(l => AVAILABLE.has(l.status));
@@ -2237,6 +2235,7 @@ function build() {
             .filter(p => p.outputBase !== 'nabidka' && p.outputBase !== 'investors')
             .map(p => '/' + p.outputBase),
         ...listings.filter(l => !CLOSED.has(l.status)).map(listingUrl),
+        '/realizace',
     ];
     const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
