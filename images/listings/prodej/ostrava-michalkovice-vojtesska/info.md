@@ -23,7 +23,7 @@ info_extra:
   Obsazenost: Dlouhodobě pronajato
 realizace:
   kupujici: "Investor"
-  cena_prodeje: "3 350 000 Kč"
+  cena_prodeje: "3.350.000 Kč"
 ---
 
 ## O této nemovitosti
@@ -56,4 +56,4 @@ Družstevní byt 3+kk (69 m²) po rekonstrukci v Ostravě-Michálkovicích se za
 [DOPLNIT: jak se prodával družstevní podíl, co bylo potřeba ohlídat (souhlas družstva, převod)]
 
 ### Výsledek
-Byt koupil investor za **3 350 000 Kč**.
+Byt koupil investor za **3.350.000 Kč**.

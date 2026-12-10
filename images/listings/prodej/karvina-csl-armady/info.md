@@ -23,7 +23,7 @@ info_extra:
   Nájemník: Byt je obsazený (okamžitý výnos)
 realizace:
   kupujici: "Investor"
-  cena_prodeje: "2 250 000 Kč"
+  cena_prodeje: "2.250.000 Kč"
 ---
 
 ## O této nemovitosti
@@ -55,4 +55,4 @@ Byt 2+1 (56 m²) po rekonstrukci v osobním vlastnictví, u lázní v Karviné.
 [DOPLNIT: jak se byt prezentoval a prodával]
 
 ### Výsledek
-Byt koupil investor za **2 250 000 Kč**.
+Byt koupil investor za **2.250.000 Kč**.

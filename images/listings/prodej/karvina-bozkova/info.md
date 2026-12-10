@@ -25,7 +25,7 @@ info_extra:
   Správa nemovitosti: Možnost externí profesionální správy
 realizace:
   kupujici: "Investor"
-  cena_prodeje: "2 450 000 Kč"
+  cena_prodeje: "2.450.000 Kč"
 ---
 
 ## O této nemovitosti
@@ -58,4 +58,4 @@ Byt 3+1 (56 m²) v 5. patře panelového domu v Karviné – Ráj, ve velmi dobr
 [DOPLNIT: např. výpočet výnosu pro investory, nabídka správy přes externí firmu, oslovení investorů z databáze]
 
 ### Výsledek
-Byt koupil investor za **2 450 000 Kč** — o 30 000 Kč víc, než byla nabídková cena.
+Byt koupil investor za **2.450.000 Kč** — o 30.000 Kč víc, než byla nabídková cena.

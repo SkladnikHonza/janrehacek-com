@@ -25,7 +25,7 @@ info_extra:
   Financování: Možnost hypotečního úvěru
 realizace:
   kupujici: "Do vlastního bydlení"
-  cena_prodeje: "5 900 000 Kč"
+  cena_prodeje: "5.900.000 Kč"
 ---
 
 ## O této nemovitosti
@@ -71,4 +71,4 @@ Byt 4+1 (80 m²) v přízemí panelového domu v Ostravě-Porubě. Rekonstrukci 
 [DOPLNIT: např. nové fotky, prezentace pro rodiny s dětmi, mandlovna jako bonus navíc, počet prohlídek, vyjednání ceny, hypotéka kupujícího]
 
 ### Výsledek
-Byt koupili zájemci do vlastního bydlení za **5 900 000 Kč**.
+Byt koupili zájemci do vlastního bydlení za **5.900.000 Kč**.
