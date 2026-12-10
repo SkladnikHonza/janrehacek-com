@@ -5,7 +5,8 @@ status: prodano
 # Den, kdy nabidka vysla na web. Radi vypisy (novejsi driv) a az se
 # nemovitost proda, spocita se z nej doba prodeje.
 nabidnuto: 2026-10-18
-prodano: 2026-12-10
+# Prodáno za 20 dní (Honza 10. 12. 2026).
+prodano: 2026-11-07
 price: 2 690 000 Kč
 location_short: Ostrava — Moravská Ostrava
 location_long: Ostrava, Moravská Ostrava, ul. Poděbradova
