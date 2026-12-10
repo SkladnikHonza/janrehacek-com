@@ -952,14 +952,15 @@ function renderRealizaceBlok(l) {
                 <h3 data-i18n="${REALIZACE_KLICE[i]}">${nazev}</h3>
                 ${odstavce(casti[nazev] || '[DOPLNIT]')}
             </div>`).join('');
+    // Srovnání před/po jen u nabídek s rekonstrukcí — když jsou ve složce
+    // fotky pred-*.jpg. Většina prodejů rekonstrukci nemá, tak se nic neukáže.
     const pred = l.pred[0] ? imgUrl(l, l.pred[0]) : null;
     const po = l.cover ? imgUrl(l, l.cover) : null;
-    const srovnani = `
+    const srovnani = pred && po ? `
         <div class="realizace-srovnani">
-            <figure>${pred ? `<img src="${pred}" alt="Stav před" loading="lazy">` : '<div class="realizace-chybi"><mark class="doplnit">DOPLNIT: fotka „před“ (soubor pred-01.jpg)</mark></div>'}<figcaption data-i18n="rz.before">Před</figcaption></figure>
-            <figure>${po ? `<img src="${po}" alt="Stav po" loading="lazy">` : ''}<figcaption data-i18n="rz.after">Po</figcaption></figure>
-        </div>`;
-    if (!pred) doplnitPocet++;
+            <figure><img src="${pred}" alt="Stav před" loading="lazy"><figcaption data-i18n="rz.before">Před</figcaption></figure>
+            <figure><img src="${po}" alt="Stav po" loading="lazy"><figcaption data-i18n="rz.after">Po</figcaption></figure>
+        </div>` : '';
     const r = l.realizace || {};
     const citace = r.citace ? `
         <blockquote class="realizace-citace">„${renderDoplnit(escapeHtml(r.citace))}“<cite>${renderDoplnit(escapeHtml(r.citace_autor || ''))}</cite></blockquote>` : '';
