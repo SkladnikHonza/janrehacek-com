@@ -24,7 +24,6 @@ info_extra:
 realizace:
   kupujici: "Investor"
   cena_prodeje: "2 250 000 Kč"
-  prace: "Prodáno i s nájemníkem"
 ---
 
 ## O této nemovitosti
@@ -50,10 +49,10 @@ Karviná patří mezi města, která v posledních letech zaznamenávají výraz
 ## Příběh realizace
 
 ### Výchozí stav
-Byt 2+1 (56 m²) po rekonstrukci v osobním vlastnictví, u lázní v Karviné. Byt byl **dlouhodobě pronajatý** — nový majitel měl příjem od prvního dne.
+Byt 2+1 (56 m²) po rekonstrukci v osobním vlastnictví, u lázní v Karviné.
 
 ### Co jsme udělali
-[DOPLNIT: kdo dělal rekonstrukci, jak se řešil prodej s nájemníkem v bytě (prohlídky, převod nájemní smlouvy, kauce)]
+[DOPLNIT: jak se byt prezentoval a prodával]
 
 ### Výsledek
-Byt i s nájemníkem koupil investor za **2 250 000 Kč**. Nájem běží dál, takže nový majitel má příjem od prvního měsíce.
+Byt koupil investor za **2 250 000 Kč**.

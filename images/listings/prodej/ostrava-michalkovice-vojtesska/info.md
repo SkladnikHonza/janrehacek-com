@@ -24,7 +24,6 @@ info_extra:
 realizace:
   kupujici: "Investor"
   cena_prodeje: "3 350 000 Kč"
-  prace: "Prodáno i s nájemníkem"
 ---
 
 ## O této nemovitosti
@@ -51,10 +50,10 @@ Byt nabízí velmi praktické dispoziční řešení vhodné jak pro rodinné by
 ## Příběh realizace
 
 ### Výchozí stav
-Družstevní byt 3+kk (69 m²) po rekonstrukci v Ostravě-Michálkovicích se zahradou, dlouhodobě pronajatý s čistým příjmem 10 900 Kč měsíčně a s možností budoucího převodu do osobního vlastnictví.
+Družstevní byt 3+kk (69 m²) po rekonstrukci v Ostravě-Michálkovicích se zahradou a s možností budoucího převodu do osobního vlastnictví.
 
 ### Co jsme udělali
 [DOPLNIT: jak se prodával družstevní podíl, co bylo potřeba ohlídat (souhlas družstva, převod)]
 
 ### Výsledek
-Byt i s nájemníkem koupil investor za **3 350 000 Kč**. Nájem běží dál, takže nový majitel má příjem od prvního měsíce.
+Byt koupil investor za **3 350 000 Kč**.
