@@ -1,7 +1,7 @@
 ---
 type: prodej
 title: Prostorný byt 3+1, 127 m² — Ostrava, ul. Poděbradova
-status: rezervovano
+status: prodano
 # Den, kdy nabidka vysla na web. Radi vypisy (novejsi driv) a az se
 # nemovitost proda, spocita se z nej doba prodeje.
 nabidnuto: 2026-10-21
@@ -61,3 +61,8 @@ Součástí nabídky je i **půdorys s legendou místností**, takže si rozvrž
 - Samostatné WC a koupelna
 - Lokalita: Ostrava, Moravská Ostrava, ul. Poděbradova
 - Dostupnost centra: Pěšky
+
+## Příběh realizace
+
+### Výsledek
+Prostorný byt 3+1 se sklepem a dvěma parkovacími stáními v centru Moravské Ostravy našel nového majitele.

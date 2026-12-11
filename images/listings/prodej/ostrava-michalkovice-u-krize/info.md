@@ -1,7 +1,7 @@
 ---
 type: prodej
 title: Byt 4+kk se zahradou, 94 m² — polovina domu, Ostrava-Michálkovice
-status: rezervovano
+status: prodano
 price: 4 490 000 Kč
 location_short: Ostrava — Michálkovice
 location_long: Ostrava-Michálkovice, ul. U Kříže
@@ -49,3 +49,8 @@ Nemovitost se nachází v klidné lokalitě ostravských Michálkovic, odkud se 
 - Kuchyně: Moderní linka s vestavěnými spotřebiči
 - Lokalita: Ostrava-Michálkovice, ul. U Kříže
 - Dostupnost centra Ostravy: Cca 8 minut autem
+
+## Příběh realizace
+
+### Výsledek
+Polovina domu se zahradou a parkováním v Michálkovicích našla nového majitele.
