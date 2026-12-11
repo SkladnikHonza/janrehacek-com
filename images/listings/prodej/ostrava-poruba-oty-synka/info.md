@@ -24,6 +24,7 @@ info_extra:
   Úložný prostor navíc: Mandlovna 11 m² (dlouhodobý pronájem)
   Financování: Možnost hypotečního úvěru
 realizace:
+  dnu_prodeje: 64
   kupujici: "Do vlastního bydlení"
   cena_prodeje: "5.900.000 Kč"
 ---

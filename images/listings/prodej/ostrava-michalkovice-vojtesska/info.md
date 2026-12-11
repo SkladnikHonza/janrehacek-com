@@ -22,6 +22,7 @@ info_extra:
   Zahrada: 308 m²
   Obsazenost: Dlouhodobě pronajato
 realizace:
+  dnu_prodeje: 33
   kupujici: "Investor"
   cena_prodeje: "3.350.000 Kč"
 ---

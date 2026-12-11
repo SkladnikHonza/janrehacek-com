@@ -1233,8 +1233,8 @@ function dnuNaTrhu(l) {
 /** „za 9 dní“ · „za 3 týdny“ · „za 4 měsíce“ — podle toho, co se líp čte. */
 function dobaProdeje(dnu) {
     if (dnu === null) return '';
-    // Do měsíce ve dnech — „za 20 dní“ je přesnější a líp se čte než „za 3 týdny“.
-    if (dnu <= 31) return `za ${dnu} ${pluralCz(dnu, 'den', 'dny', 'dní')}`;
+    // Do 99 dní přesně ve dnech — „za 33 dní“ je přesnější než zaokrouhlené „za 5 týdnů“.
+    if (dnu <= 99) return `za ${dnu} ${pluralCz(dnu, 'den', 'dny', 'dní')}`;
     if (dnu <= 70) {
         const t = Math.round(dnu / 7);
         return `za ${t} ${pluralCz(t, 'týden', 'týdny', 'týdnů')}`;

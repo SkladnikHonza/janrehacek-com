@@ -24,6 +24,7 @@ info_extra:
   Roční výnos (pronájem): až 7,28 %
   Správa nemovitosti: Možnost externí profesionální správy
 realizace:
+  dnu_prodeje: 1
   kupujici: "Investor"
   cena_prodeje: "2.450.000 Kč"
 ---
