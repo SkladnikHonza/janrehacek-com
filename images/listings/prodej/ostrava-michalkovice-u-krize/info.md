@@ -27,6 +27,8 @@ info_extra:
   Kuchyně: Moderní linka s vestavěnými spotřebiči
   Dostupnost centra: Cca 8 minut autem
 realizace:
+  kupujici: "Do vlastního bydlení"
+  dnu_prodeje: 5
   cena_prodeje: "4.490.000 Kč"
 ---
 
@@ -55,4 +57,4 @@ Nemovitost se nachází v klidné lokalitě ostravských Michálkovic, odkud se 
 ## Příběh realizace
 
 ### Výsledek
-Polovinu domu se zahradou a parkováním v Michálkovicích jsme prodali za **4.490.000 Kč**, tedy za plnou cenu z inzerce.
+Polovinu domu se zahradou a parkováním v Michálkovicích koupili zájemci do vlastního bydlení za **4.490.000 Kč**, tedy za plnou cenu z inzerce, a to za 5 dní.

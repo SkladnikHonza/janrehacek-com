@@ -1219,6 +1219,9 @@ function pluralCz(n, one, few, many) {
 
 /** Kolik dní nabídka ležela, než se prodala. null, když data chybí nebo nedávají smysl. */
 function dnuNaTrhu(l) {
+    // Když Honza zná jen počet dní (ne data), zapíše ho do realizace: dnu_prodeje: 5
+    const r = l.realizace || {};
+    if (r.dnu_prodeje !== undefined && /^\d+$/.test(String(r.dnu_prodeje))) return Number(r.dnu_prodeje);
     if (!l.nabidnuto || !l.prodano_kdy) return null;
     const od = new Date(l.nabidnuto);
     const do_ = new Date(l.prodano_kdy);
