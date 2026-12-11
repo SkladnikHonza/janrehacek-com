@@ -34,6 +34,8 @@ info_extra:
   Podlaží: 2. nadzemní
   Podlahy: Parkety
   Dostupnost centra: Pěšky
+realizace:
+  cena_prodeje: "6.510.000 Kč"
 ---
 
 ## O této nemovitosti
@@ -65,4 +67,4 @@ Součástí nabídky je i **půdorys s legendou místností**, takže si rozvrž
 ## Příběh realizace
 
 ### Výsledek
-Prostorný byt 3+1 se sklepem a dvěma parkovacími stáními v centru Moravské Ostravy našel nového majitele.
+Prostorný byt 3+1 se sklepem a dvěma parkovacími stáními v centru Moravské Ostravy jsme prodali za **6.510.000 Kč**.
