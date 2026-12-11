@@ -5986,7 +5986,7 @@ function setLanguage(lang) {
         const key = el.getAttribute('data-i18n-prefill');
         if (el._csPrefill === undefined) el._csPrefill = el.value;
         const nazev = el.getAttribute('data-nazev') || '';
-        el.value = t[key] ? t[key] + nazev : el._csPrefill;
+        el.value = t[key] ? (t[key].indexOf('{nazev}') >= 0 ? t[key].replace('{nazev}', nazev) : t[key] + nazev) : el._csPrefill;
     });
 
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {

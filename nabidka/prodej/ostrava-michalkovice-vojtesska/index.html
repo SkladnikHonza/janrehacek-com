@@ -106,8 +106,8 @@
     <div class="container">
         <div class="section-eyebrow" data-i18n="rz.eyebrow">Realizace</div>
         <h2 class="section-title" data-i18n="rz.how">Jak to proběhlo</h2>
-        <div class="realizace-fakta"><span>Prodejní cena 3.350.000 Kč</span><span>Koupil investor</span><span>Prodáno za 33 dní</span></div>
-        <div class="realizace-vysledek"><p>Byt koupil investor za <strong>3.350.000 Kč</strong>.</p></div>
+        <div class="realizace-fakta"><span><span data-i18n="rz.fakt.cena">Prodejní cena</span> 3.350.000 Kč</span><span><span data-i18n="rz.fakt.investor">Koupil investor</span></span><span><span data-i18n-key="rz.prodano" data-i18n-count="33">Prodáno za 33 dní</span></span></div>
+        <div class="realizace-vysledek" data-i18n-html="L.prodej.ostrava-michalkovice-vojtesska.vysledek"><p>Byt koupil investor za <strong>3.350.000 Kč</strong>.</p></div>
         <div class="realizace-zpet"><a href="/realizace" data-i18n="rz.back">← Všechny realizace</a></div>
     </div>
 </section>
@@ -302,7 +302,7 @@
             <div class="form-group">
                 <label for="lf-message" data-i18n="form.message">Vaše zpráva *</label>
                 <textarea id="lf-message" name="message" required
-                       
+                        data-i18n-prefill="rz.form_prefill"
                         data-nazev="Investiční byt 3+kk se zahradou 308 m² a nájemním výnosem — Ostrava">Mám podobnou nemovitost jako Investiční byt 3+kk se zahradou 308 m² a nájemním výnosem — Ostrava a zajímá mě odhad ceny.</textarea>
             </div>
             <div class="overeni" hidden></div>

@@ -201,7 +201,8 @@ function ti(text) {
     if (text == null) return '';
     const s = String(text);
     if (/["<>&]/.test(s)) return '';
-    if (!/\p{L}{3,}/u.test(s)) return '';
+    // Krátké údaje typu „5. NP“ nebo „až 7,28 %“ se taky překládají.
+    if (!/\p{L}{3,}/u.test(s) && !/\bNP\b|^(až|cca|od|do) /u.test(s)) return '';
     return ` data-i18n="T.${s}"`;
 }
 
@@ -471,7 +472,7 @@ function renderInfoPanel(l) {
         const items = [];
         if (l.deposit)        items.push(`<div><span data-i18n="listings.info.deposit">Kauce</span><strong>${escapeHtml(l.deposit)}</strong></div>`);
         if (l.commission)     items.push(`<div><span data-i18n="listings.info.commission">Provize</span><strong>${escapeHtml(l.commission)}</strong></div>`);
-        if (l.available_from) items.push(`<div><span data-i18n="listings.info.availableFrom">Dostupnost</span><strong>${escapeHtml(l.available_from)}</strong></div>`);
+        if (l.available_from) items.push(`<div><span data-i18n="listings.info.availableFrom">Dostupnost</span><strong${ti(l.available_from)}>${escapeHtml(l.available_from)}</strong></div>`);
         rentalExtras = `                <div class="listing-info-rental-extras">\n                    ${items.join('\n                    ')}\n                </div>`;
     }
 
@@ -756,7 +757,7 @@ function renderCardBadge(l) {
     let extraSpan = '';
     if (status === 'aktivni') {
         if (l.type === 'pronajem' && l.available_from) {
-            extraSpan = `<span>${escapeHtml(String(l.available_from).toUpperCase())}</span>`;
+            extraSpan = `<span${ti(l.available_from)}>${escapeHtml(String(l.available_from).toUpperCase())}</span>`;
         }
     } else if (status === 'pronajato' || status === 'prodano' || status === 'rezervovano') {
         // Slovo uz nese cervena paska pres fotku (renderCoverStamp),
@@ -781,7 +782,7 @@ function renderCardMeta(l) {
 
     return parts.map((p, i) => {
         return (i === 0 ? '' : '                        <span class="sep">·</span>\n')
-             + `                        <span>${escapeHtml(p)}</span>`;
+             + `                        <span${ti(p)}>${escapeHtml(p)}</span>`;
     }).join('\n');
 }
 
@@ -875,7 +876,7 @@ function renderCard(l, cardTpl) {
         href: listingUrl(l),
         title: escapeHtml(l.title),
         title_key: `L.${l.type}.${l.slug}.title`,
-        price: escapeHtml(l.price),
+        price: cenaHtml(l.price),
         location_short: escapeHtml(l.location_short),
         short_description: escapeHtml(l.short_description),
         short_key: `L.${l.type}.${l.slug}.short`,
@@ -888,10 +889,9 @@ function renderCard(l, cardTpl) {
             // Jen u uzavřených nabídek a jen když jsou data vyplněná.
             // Vymýšlet si, jak dlouho se co prodávalo, nepřipadá v úvahu.
             if (!CLOSED.has(l.status)) return '';
-            const doba = dobaProdeje(dnuNaTrhu(l));
+            const doba = dobaHtml(l);
             if (!doba) return '';
-            const slovo = l.status === 'pronajato' ? 'Pronajato' : 'Prodáno';
-            return `                    <div class="listing-card-doba">${escapeHtml(`${slovo} ${doba}`)}</div>`;
+            return `                    <div class="listing-card-doba">${doba}</div>`;
         })(),
         cover_stamp: renderCoverStamp(l),
         cover_watermark: l.cover_is_visualization
@@ -935,19 +935,21 @@ function odstavce(text) {
 function realizaceFakta(l) {
     const r = l.realizace || {};
     const fakta = [];
-    if (r.cena_prodeje) fakta.push(`Prodejní cena ${r.cena_prodeje}`);
-    if (r.kupujici) fakta.push(/invest/i.test(r.kupujici) ? 'Koupil investor' : 'Koupeno do vlastního bydlení');
-    const doba = dobaProdeje(dnuNaTrhu(l));
-    if (doba) fakta.push(`${l.status === 'pronajato' ? 'Pronajato' : 'Prodáno'} ${doba}`);
-    if (r.prace) fakta.push(r.prace);
-    return fakta.map((f) => renderDoplnit(escapeHtml(f).replace(/\[DOPLNIT[^\]]*\]/g, (m) => m)));
+    if (r.cena_prodeje) fakta.push(`<span data-i18n="rz.fakt.cena">Prodejní cena</span> ${renderDoplnit(escapeHtml(r.cena_prodeje))}`);
+    if (r.kupujici) fakta.push(/invest/i.test(r.kupujici)
+        ? '<span data-i18n="rz.fakt.investor">Koupil investor</span>'
+        : '<span data-i18n="rz.fakt.vlastni">Koupeno do vlastního bydlení</span>');
+    const doba = dobaHtml(l);
+    if (doba) fakta.push(doba);
+    if (r.prace) fakta.push(`<span${ti(r.prace)}>${renderDoplnit(escapeHtml(r.prace))}</span>`);
+    return fakta;
 }
 
 /** Blok „Jak to proběhlo“ na detailu uzavřené nabídky. */
 function renderRealizaceBlok(l) {
     if (!CLOSED.has(l.status) || !l.realizace_pribeh) return '';
     const casti = parsePribeh(l.realizace_pribeh);
-    const vysledek = casti['Výsledek'] ? `\n        <div class="realizace-vysledek">${odstavce(casti['Výsledek'])}</div>` : '';
+    const vysledek = casti['Výsledek'] ? `\n        <div class="realizace-vysledek" data-i18n-html="L.${l.type}.${l.slug}.vysledek">${odstavce(casti['Výsledek'])}</div>` : '';
     // Srovnání před/po jen u nabídek s rekonstrukcí — když jsou ve složce
     // fotky pred-*.jpg. Většina prodejů rekonstrukci nemá, tak se nic neukáže.
     const pred = l.pred[0] ? imgUrl(l, l.pred[0]) : null;
@@ -983,13 +985,14 @@ function buildRealizace(listings, cardTpl) {
     // Dokud nemají všechny realizace vyplněná data „nabidnuto:“ a „prodano:“,
     // platí průměr, který uvedl Honza (10. 12. 2026). Jakmile data budou
     // u všech, spočítá se sám.
-    const prumer = sDaty.length === uzavrene.length && sDaty.length
-        ? dobaProdeje(Math.round(sDaty.reduce((a, b) => a + b, 0) / sDaty.length))
-        : `za ${PRUMER_PRODEJE_DNU} ${pluralCz(PRUMER_PRODEJE_DNU, 'den', 'dny', 'dní')}`;
+    const prumerDnu = sDaty.length === uzavrene.length && sDaty.length
+        ? Math.round(sDaty.reduce((a, b) => a + b, 0) / sDaty.length)
+        : PRUMER_PRODEJE_DNU;
+    const prumer = `za ${prumerDnu} ${pluralCz(prumerDnu, 'den', 'dny', 'dní')}`;
     const cisla = [
         [String(uzavrene.length), pluralCz(uzavrene.length, 'prodaná nemovitost', 'prodané nemovitosti', 'prodaných nemovitostí'), 'rz.stat.count'],
         [`${plocha.toLocaleString('cs-CZ')} m²`, 'v předaných bytech a domech', 'rz.stat.area'],
-        prumer ? [prumer.replace(/^za /, ''), 'průměrně od nabídky po podpis', 'rz.stat.time'] : ['<mark class="doplnit">DOPLNIT</mark>', 'průměrná doba prodeje (pole „nabidnuto:“ a „prodano:“)', ''],
+        prumer ? [`<span data-i18n-key="rz.dni" data-i18n-count="${prumerDnu}">${prumer.replace(/^za /, '')}</span>`, 'průměrně od nabídky po podpis', 'rz.stat.time'] : ['<mark class="doplnit">DOPLNIT</mark>', 'průměrná doba prodeje (pole „nabidnuto:“ a „prodano:“)', ''],
     ];
     const karty = uzavrene.map((l) => {
         const casti = parsePribeh(l.realizace_pribeh);
@@ -1000,9 +1003,9 @@ function buildRealizace(listings, cardTpl) {
                     <span class="realizace-karta-stitek" data-i18n="${l.status === 'pronajato' ? 'rz.rented' : 'rz.sold'}">${l.status === 'pronajato' ? 'Pronajato' : 'Prodáno'}</span></div>
                 <div class="realizace-karta-telo">
                     <div class="listing-card-location">${escapeHtml(l.location_short)}</div>
-                    <h3>${escapeHtml(l.title)}</h3>
+                    <h3 data-i18n="L.${l.type}.${l.slug}.title">${escapeHtml(l.title)}</h3>
                     <div class="realizace-fakta">${realizaceFakta(l).map((f) => `<span>${f}</span>`).join('')}</div>
-                    <p>${renderDoplnit(renderInline(vytah))}</p>
+                    <div class="realizace-karta-text" data-i18n-html="L.${l.type}.${l.slug}.vysledek">${odstavce(vytah)}</div>
                     <span class="listing-card-link" data-i18n="rz.card.link">Celý příběh →</span>
                 </div>
             </a>`;
@@ -1050,7 +1053,6 @@ ${karty}
     });
     html = html.replace(' class="active" data-i18n="nav.listings"', ' data-i18n="nav.listings"')
         .replace('<a href="/realizace" data-i18n="nav.realizace">', '<a href="/realizace" class="active" data-i18n="nav.realizace">');
-    html = html.replace('</body>', '<script src="/assets/realizace-i18n.js" defer></script>\n</body>');
     const dir = path.join(ROOT, 'realizace');
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html);
@@ -1190,9 +1192,9 @@ function pluralizeInvestorOffers(n) {
 function shortenPriceForSticky(s) {
     if (!s) return '';
     const digits = (s.match(/\d+/g) || []).join('');
-    if (!digits) return s;
+    if (!digits) return escapeHtml(s);
     const n = parseInt(digits, 10);
-    if (!Number.isFinite(n)) return s;
+    if (!Number.isFinite(n)) return escapeHtml(s);
     // Currency: take the last alpha token (Kč, EUR, …). Default to Kč.
     const curMatch = s.match(/(Kč|CZK|EUR|€|USD|\$)/i);
     const currency = curMatch ? curMatch[0] : 'Kč';
@@ -1202,11 +1204,12 @@ function shortenPriceForSticky(s) {
     const fmt = (val, unit) => {
         let str = val.toFixed(1);
         if (str.endsWith('.0')) str = str.slice(0, -2);
-        return `${str.replace('.', ',')} ${unit} ${currency}${suffix}`;
+        const s2 = `${str.replace('.', ',')} <span data-i18n="rz.cena.${unit === 'mil' ? 'mil' : 'tis'}">${unit}</span> ${escapeHtml(currency)}`;
+        return suffix ? s2 + ' ' + cenaHtml(suffix.trim()) : s2;
     };
     if (n >= 1_000_000) return fmt(n / 1_000_000, 'mil');
     if (n >= 1_000)     return fmt(n / 1_000,     'tis.');
-    return s;
+    return escapeHtml(s);
 }
 
 // ===== INDEX-PAGE META DESCRIPTIONS (built from the listings on the page) =====
@@ -1231,6 +1234,23 @@ function dnuNaTrhu(l) {
 }
 
 /** „za 9 dní“ · „za 3 týdny“ · „za 4 měsíce“ — podle toho, co se líp čte. */
+/** Cena do HTML: „/ měsíc“ a „Cena na vyžádání“ dostanou překladový klíč. */
+function cenaHtml(price) {
+    if (!price) return '';
+    if (price === 'Cena na vyžádání') return '<span data-i18n="listings.info.priceOnRequest">Cena na vyžádání</span>';
+    return escapeHtml(price).replace(/\/\s*měsíc\s*$/, '/ <span data-i18n="rz.mesic">měsíc</span>');
+}
+
+/** „Prodáno za 20 dní“ s překladem: v cizích jazycích vždy ve dnech (klíč s množným číslem). */
+function dobaHtml(l) {
+    const dnu = dnuNaTrhu(l);
+    const doba = dobaProdeje(dnu);
+    if (!doba) return '';
+    const slovo = l.status === 'pronajato' ? 'Pronajato' : 'Prodáno';
+    const klic = l.status === 'pronajato' ? 'rz.pronajato' : 'rz.prodano';
+    return `<span data-i18n-key="${klic}" data-i18n-count="${dnu}">${escapeHtml(`${slovo} ${doba}`)}</span>`;
+}
+
 function dobaProdeje(dnu) {
     if (dnu === null) return '';
     // Do 99 dní přesně ve dnech — „za 33 dní“ je přesnější než zaokrouhlené „za 5 týdnů“.
@@ -1861,7 +1881,7 @@ function loadTranslations() {
     };
     ctx.window = ctx;
     vm.createContext(ctx);
-    for (const f of ['assets/script.js', 'assets/listings-i18n.js']) {
+    for (const f of ['assets/script.js', 'assets/listings-i18n.js', 'assets/realizace-i18n.js']) {
         try {
             vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f, timeout: 5000 });
         } catch (e) {
@@ -2033,7 +2053,7 @@ function build() {
             // Přípona se jménem jen když se titulek vejde do ~60 znaků, které Google ukáže
             page_title: escapeHtml((l.title + ' | Jan Řeháček').length <= 60 ? l.title + ' | Jan Řeháček' : l.title),
             title_key: `${kp}.title`,
-            price: escapeHtml(l.price),
+            price: cenaHtml(l.price),
             location_short: escapeHtml(l.location_short),
             location_long: escapeHtml(l.location_long),
             disposition: escapeHtml(l.disposition),
@@ -2080,14 +2100,14 @@ function build() {
             // Sticky CTA for mobile (investicni only)
             sticky_cta: isInvest
                 ? `        <div class="listing-detail-cta-sticky">
-            <div class="listing-detail-cta-sticky-price">${escapeHtml(shortenPriceForSticky(l.price))}</div>
+            <div class="listing-detail-cta-sticky-price">${shortenPriceForSticky(l.price)}</div>
             ${renderCtaButton(l)}
         </div>`
                 : '',
             // Pre-built convenience strings for hero meta line (nabidka templates only)
             hero_meta_disposition: l.disposition ? `<span>✦ ${escapeHtml(l.disposition)} <span data-i18n="listing.detail.meta.disposition">dispozice</span></span>` : '',
             hero_meta_area:        l.area ? `<span>◊ ${escapeHtml(l.area)} m² <span data-i18n="listing.detail.meta.area">užitné plochy</span></span>` : '',
-            hero_meta_floor:       l.floor ? `<span>⛶ ${escapeHtml(l.floor)}</span>` : (l.building_type ? `<span>⛶ ${escapeHtml(l.building_type)}</span>` : ''),
+            hero_meta_floor:       l.floor ? `<span>⛶ <span${ti(l.floor)}>${escapeHtml(l.floor)}</span></span>` : (l.building_type ? `<span>⛶ <span${ti(l.building_type)}>${escapeHtml(l.building_type)}</span></span>` : ''),
             type_index_path: isInvest ? '/investors' : `/nabidka/${l.type}`,
         });
 
@@ -2103,7 +2123,7 @@ function build() {
                 .replace(/<p data-i18n="(?:listings|investors)\.detail\.cta_text">[^<]*<\/p>/,
                     '<p data-i18n="rz.cta.text">Odhad ceny je zdarma a nezávazný. Ozvu se obvykle do 24 hodin.</p>')
                 .replace(escapeHtml('Mám zájem o prohlídku: ' + l.title), escapeHtml('Mám podobnou nemovitost jako ' + l.title + ' a zajímá mě odhad ceny.'))
-                .replace(' data-i18n-prefill="listings.detail.form_prefill"', '');
+                .replace(' data-i18n-prefill="listings.detail.form_prefill"', ' data-i18n-prefill="rz.form_prefill"');
         }
         const out = path.join(dir, 'index.html');
         fs.writeFileSync(out, vystup);
@@ -2146,15 +2166,15 @@ function build() {
                 const sDaty = uzavrene.map(dnuNaTrhu).filter((d) => d !== null);
                 let souhrn = '';
                 if (uzavrene.length) {
-                    const kolik = `${uzavrene.length} ${pluralCz(uzavrene.length, 'nemovitost', 'nemovitosti', 'nemovitostí')}`;
+                    const kolik = `<span data-i18n-key="rz.pocet" data-i18n-count="${uzavrene.length}">${uzavrene.length} ${pluralCz(uzavrene.length, 'nemovitost', 'nemovitosti', 'nemovitostí')}</span>`;
                     // Průměr jen tehdy, když mají data VŠECHNY. Spočítat ho ze dvou
                     // a napsat ho vedle čtyř by znamenalo tvrdit něco, co neplatí.
                     let doba = '';
                     if (sDaty.length === uzavrene.length) {
                         const prumer = Math.round(sDaty.reduce((a, b) => a + b, 0) / sDaty.length);
-                        doba = `, průměrně ${dobaProdeje(prumer)}`;
+                        doba = `, <span data-i18n-key="rz.prumerne" data-i18n-count="${prumer}">průměrně ${escapeHtml(dobaProdeje(prumer))}</span>`;
                     }
-                    souhrn = `<span class="listing-divider-souhrn">${escapeHtml(kolik + doba)}</span>`
+                    souhrn = `<span class="listing-divider-souhrn">${kolik + doba}</span>`
                         + ' <a class="listing-divider-odkaz" href="/realizace" data-i18n="rz.divider.link">Všechny realizace →</a>';
                 }
                 // „Již není v nabídce" by u rezervované nemovitosti nebyla pravda —

@@ -106,8 +106,8 @@
     <div class="container">
         <div class="section-eyebrow" data-i18n="rz.eyebrow">Realizace</div>
         <h2 class="section-title" data-i18n="rz.how">Jak to proběhlo</h2>
-        <div class="realizace-fakta"><span>Prodejní cena 2.250.000 Kč</span><span>Koupil investor</span></div>
-        <div class="realizace-vysledek"><p>Byt koupil investor za <strong>2.250.000 Kč</strong>.</p></div>
+        <div class="realizace-fakta"><span><span data-i18n="rz.fakt.cena">Prodejní cena</span> 2.250.000 Kč</span><span><span data-i18n="rz.fakt.investor">Koupil investor</span></span></div>
+        <div class="realizace-vysledek" data-i18n-html="L.prodej.karvina-csl-armady.vysledek"><p>Byt koupil investor za <strong>2.250.000 Kč</strong>.</p></div>
         <div class="realizace-zpet"><a href="/realizace" data-i18n="rz.back">← Všechny realizace</a></div>
     </div>
 </section>
@@ -298,7 +298,7 @@
             <div class="form-group">
                 <label for="lf-message" data-i18n="form.message">Vaše zpráva *</label>
                 <textarea id="lf-message" name="message" required
-                       
+                        data-i18n-prefill="rz.form_prefill"
                         data-nazev="Investiční byt 2+1, 56 m² v osobním vlastnictví — Karviná">Mám podobnou nemovitost jako Investiční byt 2+1, 56 m² v osobním vlastnictví — Karviná a zajímá mě odhad ceny.</textarea>
             </div>
             <div class="overeni" hidden></div>
