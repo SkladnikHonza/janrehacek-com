@@ -3780,3 +3780,92 @@ section.listing-detail-section { padding: 16px 0 72px; }
     section.listing-detail-section { padding: 8px 0 48px; }
     .listing-detail-section .listing-detail-grid { padding-top: 20px; }
 }
+
+/* ===== INVESTIČNÍ STRATEGIE (/investicni-strategie) =====
+   Stránka skládá hlavně hotové kousky webu (karty služeb, kroky, tmavý box
+   s čísly z detailu nabídky, otázky z Pro makléře). Tady je jen to, co
+   chybělo: mřížka textů, karta se seznamem a rámeček s testem. */
+.strategie-bila { background: var(--bg-card); }
+.strategie-temata-sekce { padding: 64px 0; }
+.strategie-tema { color: inherit; text-decoration: none; }
+.strategie-tema .step-num { margin-bottom: 6px; }
+.strategie-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 48px;
+}
+.strategie-grid h3,
+.strategie-karta h3,
+.strategie-test h3,
+.strategie-cesta h3 {
+    font-family: 'Geist', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    margin-bottom: 8px;
+}
+.strategie-grid p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+.strategie-grid a,
+.strategie-karta a,
+.strategie-odkazy a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.strategie-dvojice {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 56px;
+    align-items: start;
+}
+.strategie-rust { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; margin-top: 0; }
+.strategie-karta {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+}
+.strategie-bila .strategie-karta { background: var(--bg); }
+.strategie-karta > p { color: var(--text-muted); font-size: 14.5px; line-height: 1.7; margin-top: 16px; }
+.strategie-cisla { padding-left: 22px; display: grid; gap: 8px; margin-top: 12px; }
+.strategie-cisla li { font-size: 15px; color: var(--text-muted); line-height: 1.6; padding-left: 4px; }
+.strategie-cisla li::marker { color: var(--accent-text); font-family: 'Geist', sans-serif; font-weight: 600; }
+.strategie-chyby { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
+.strategie-chyby li { display: flex; gap: 10px; font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+.strategie-chyby li::before { content: "—"; color: var(--accent); flex: none; }
+.strategie-test {
+    padding: 26px 28px;
+    border-left: 3px solid var(--accent);
+    background: var(--bg-card);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+.strategie-bila .strategie-test { background: var(--bg); }
+.strategie-test p { color: var(--text-muted); line-height: 1.7; }
+.strategie-priklad { margin: 0 0 14px; }
+.strategie-priklad-title {
+    font-family: 'Geist', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--accent);
+    padding-bottom: 6px;
+}
+.strategie-cesta > p { font-size: 14.5px; color: var(--text-muted); margin-bottom: 4px; }
+.strategie-cesta .teaser-link { margin-top: 18px; }
+.strategie-na-stred { text-align: center; }
+.strategie-upozorneni {
+    max-width: 760px;
+    margin: 36px auto 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    text-align: center;
+}
+@media (max-width: 900px) {
+    .strategie-grid,
+    .strategie-dvojice,
+    .strategie-rust { grid-template-columns: 1fr; gap: 26px; }
+    .strategie-dvojice { margin-top: 40px; }
+    .strategie-temata-sekce { padding: 48px 0; }
+}

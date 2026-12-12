@@ -76,7 +76,7 @@ const I18N_LANGS = ['sk', 'en', 'de', 'fr', 'it', 'es', 'pl', 'ru', 'ja', 'zh'];
 const HOMEPAGE_FEATURED_MAX = 3;
 const DEFAULT_CTA = 'Domluvit prohlídku';
 
-const STATIC_ROUTES = ['/', '/about', '/services', '/housio', '/pro-maklere', '/rekonstrukce', '/odhad-ceny', '/investors', '/references', '/nabidka', '/contact', '/ochrana-osobnich-udaju'];
+const STATIC_ROUTES = ['/', '/about', '/services', '/investicni-strategie', '/housio', '/pro-maklere', '/rekonstrukce', '/odhad-ceny', '/investors', '/references', '/nabidka', '/contact', '/ochrana-osobnich-udaju'];
 
 // Per-type output configuration for DETAIL pages.
 //   outputBase — path under ROOT (and URL path) where `{slug}/index.html` lives
@@ -1631,6 +1631,7 @@ Jazyky webu: čeština, slovenština, angličtina, němčina, francouzština, it
 - **Prodej a pronájem nemovitostí** na Ostravsku a Karvinsku — byty, rodinné a činžovní domy, pozemky.
 - **Odhad ceny nemovitosti zdarma** (${SITE_URL}/odhad-ceny): tržní odhad z realizovaných prodejů v okolí, ručně, do dvou pracovních dnů. Není to znalecký posudek — ten pro banku, dědictví nebo rozvod smí vystavit jen soudní znalec.
 - **Investiční příležitosti** (${SITE_URL}/investors): nemovitosti vybrané pro výnos, s čísly a investičním záměrem.
+- **Investiční strategie** (${SITE_URL}/investicni-strategie): jak se dívat na své investice (hrubý a čistý výnos, výnos z vlastních peněz), jak koupit první investiční byt, jak z jednoho bytu udělat portfolio a kde se v realitách vydělávají první větší peníze. Obecný návod s modelovými čísly, ne investiční doporučení.
 - **Rekonstrukce** (${SITE_URL}/rekonstrukce): zednické práce, elektroinstalace, koupelny na klíč, podlahy, čištění fasád — přes prověřené živnostníky, se kterými dlouhodobě spolupracuju.
 - **Housio** (https://www.housio.app): vlastní aplikace na správu pronájmu — nemovitosti, nájemníci, smlouvy, platby, revize.
 
@@ -1652,6 +1653,7 @@ Dřívější obchody zůstávají na webu pod čarou „Již není v nabídce�
 - [Úvod](${SITE_URL}/)
 - [O mně](${SITE_URL}/about)
 - [Služby](${SITE_URL}/services)
+- [Investiční strategie](${SITE_URL}/investicni-strategie)
 - [Odhad ceny zdarma](${SITE_URL}/odhad-ceny)
 - [Rekonstrukce](${SITE_URL}/rekonstrukce)
 - [Nabídka nemovitostí](${SITE_URL}/nabidka)
@@ -1767,6 +1769,8 @@ const STRANKY_JSONLD = {
             sluzba('Správa nemovitostí', 'Vedení portfolia, nájemníci, smlouvy a výnosnost.'),
             sluzba('Mentoring pro investory', 'Jak vyhodnotit příležitost a spočítat riziko.'),
         ] },
+    'investicni-strategie.html': { cesta: '/investicni-strategie', nazev: 'Investiční strategie',
+        popis: 'Jak se dívat na své investice, jak koupit první investiční byt, jak z jednoho bytu udělat portfolio a kde se v realitách vydělávají první větší peníze.' },
     'references.html': { cesta: '/references', nazev: 'Reference',
         popis: 'Co o spolupráci říkají klienti.' },
     'rekonstrukce.html': { cesta: '/rekonstrukce', nazev: 'Rekonstrukce bytů',

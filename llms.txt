@@ -15,6 +15,7 @@ Jazyky webu: čeština, slovenština, angličtina, němčina, francouzština, it
 - **Prodej a pronájem nemovitostí** na Ostravsku a Karvinsku — byty, rodinné a činžovní domy, pozemky.
 - **Odhad ceny nemovitosti zdarma** (https://www.janrehacek.com/odhad-ceny): tržní odhad z realizovaných prodejů v okolí, ručně, do dvou pracovních dnů. Není to znalecký posudek — ten pro banku, dědictví nebo rozvod smí vystavit jen soudní znalec.
 - **Investiční příležitosti** (https://www.janrehacek.com/investors): nemovitosti vybrané pro výnos, s čísly a investičním záměrem.
+- **Investiční strategie** (https://www.janrehacek.com/investicni-strategie): jak se dívat na své investice (hrubý a čistý výnos, výnos z vlastních peněz), jak koupit první investiční byt, jak z jednoho bytu udělat portfolio a kde se v realitách vydělávají první větší peníze. Obecný návod s modelovými čísly, ne investiční doporučení.
 - **Rekonstrukce** (https://www.janrehacek.com/rekonstrukce): zednické práce, elektroinstalace, koupelny na klíč, podlahy, čištění fasád — přes prověřené živnostníky, se kterými dlouhodobě spolupracuju.
 - **Housio** (https://www.housio.app): vlastní aplikace na správu pronájmu — nemovitosti, nájemníci, smlouvy, platby, revize.
 
@@ -40,6 +41,7 @@ Dřívější obchody zůstávají na webu pod čarou „Již není v nabídce�
 - [Úvod](https://www.janrehacek.com/)
 - [O mně](https://www.janrehacek.com/about)
 - [Služby](https://www.janrehacek.com/services)
+- [Investiční strategie](https://www.janrehacek.com/investicni-strategie)
 - [Odhad ceny zdarma](https://www.janrehacek.com/odhad-ceny)
 - [Rekonstrukce](https://www.janrehacek.com/rekonstrukce)
 - [Nabídka nemovitostí](https://www.janrehacek.com/nabidka)

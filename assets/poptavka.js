@@ -86,16 +86,22 @@
     } catch (e) {}
   }
 
-  // /contact?zajem=rekonstrukce ze stránky Rekonstrukce rovnou předvybere
-  // správnou položku, ať zájemce nemusí nic hledat v nabídce.
+  // /contact?zajem=rekonstrukce ze stránky Rekonstrukce (a ?zajem=strategie
+  // ze stránky Investiční strategie) rovnou předvybere správnou položku,
+  // ať zájemce nemusí nic hledat v nabídce.
+  var ZAJMY = {
+    rekonstrukce: { volba: 'form.opt6', predmet: 'Poptávka: rekonstrukce' },
+    strategie: { volba: 'form.opt2', predmet: 'Konzultace: investiční strategie' }
+  };
   function predvyberZajem(form) {
     try {
-      if (new URLSearchParams(location.search).get('zajem') !== 'rekonstrukce') return;
+      var zajem = ZAJMY[new URLSearchParams(location.search).get('zajem')];
+      if (!zajem) return;
       var sel = form.querySelector('[name="interest"]');
-      var volba = sel && sel.querySelector('[data-i18n="form.opt6"]');
+      var volba = sel && sel.querySelector('[data-i18n="' + zajem.volba + '"]');
       if (volba) volba.selected = true;
       var predmet = form.querySelector('[name="subject"]');
-      if (predmet) predmet.value = 'Poptávka: rekonstrukce';
+      if (predmet) predmet.value = zajem.predmet;
     } catch (e) {}
   }
 
