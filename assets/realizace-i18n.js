@@ -465,6 +465,6 @@ var data = {
     for (var k2 in doplnky[lang2]) T[lang2][k2] = doplnky[lang2][k2];
   }
   if (typeof window.setLanguage === 'function') {
-    try { window.setLanguage(document.documentElement.getAttribute('lang') || 'cs'); } catch (e) {}
+    try { window.setLanguage((document.documentElement.getAttribute('lang') || 'cs').split('-')[0]); } catch (e) {}
   }
 })();

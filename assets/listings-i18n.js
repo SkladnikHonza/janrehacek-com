@@ -2049,6 +2049,6 @@
     for (var k in data[lang]) T[lang][k] = data[lang][k];
   }
   if (typeof window.setLanguage === 'function') {
-    try { window.setLanguage(document.documentElement.getAttribute('lang') || 'cs'); } catch (e) {}
+    try { window.setLanguage((document.documentElement.getAttribute('lang') || 'cs').split('-')[0]); } catch (e) {}
   }
 })();
