@@ -3869,3 +3869,109 @@ section.listing-detail-section { padding: 16px 0 72px; }
     .strategie-dvojice { margin-top: 40px; }
     .strategie-temata-sekce { padding: 48px 0; }
 }
+
+/* ===== Běžící projekty (images/projekty → /realizace a /realizace/<slug>) ===== */
+.projekty-blok { padding: 56px 0 8px; }
+.projekty-blok-text { color: var(--text-muted); max-width: 640px; margin: -2px 0 22px; line-height: 1.65; }
+.projekt-karta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; transition: box-shadow .2s, transform .2s; }
+.projekt-karta:hover { box-shadow: 0 12px 30px rgba(15,17,21,.08); transform: translateY(-2px); }
+.projekt-karta-foto { position: relative; min-height: 340px; background: var(--border); }
+.projekt-karta-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.projekt-karta-telo { padding: 28px 30px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.projekt-karta-telo h3 { font-family: 'Geist', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -.4px; }
+.projekt-karta-text { color: var(--text-muted); font-size: 15px; line-height: 1.65; }
+.projekt-mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.projekt-mini div { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; min-width: 0; }
+.projekt-mini strong { display: block; font-family: 'Geist', sans-serif; font-size: 20px; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+.projekt-mini span { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+.projekt-karta .realizace-fakta { margin: 0; }
+
+.realizace-cisla .projekt-cislo-hlavni { background: var(--bg-dark); border-color: var(--bg-dark); }
+.realizace-cisla .projekt-cislo-hlavni strong { color: var(--accent); }
+.realizace-cisla .projekt-cislo-hlavni span { color: rgba(255,255,255,.72); }
+.projekt-stav { margin-top: 14px; font-size: 13px; color: var(--text-muted); }
+
+.projekt-sekce { padding: 64px 0; border-bottom: 1px solid var(--border); }
+.projekt-sekce-alt { background: var(--bg-card); }
+.projekt-h2 { font-family: 'Geist', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; letter-spacing: -.8px; line-height: 1.2; margin-bottom: 20px; }
+.projekt-dva { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.projekt-dva > div { min-width: 0; }
+
+.projekt-tabulka { overflow-x: auto; margin-bottom: 18px; }
+.projekt-tabulka table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.projekt-tabulka th, .projekt-tabulka td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.projekt-tabulka th:first-child, .projekt-tabulka td:first-child { text-align: left; padding-left: 0; }
+.projekt-tabulka th { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+.projekt-tabulka .projekt-soucet td { font-weight: 700; border-top: 2px solid var(--text); border-bottom: none; }
+.projekt-dnes { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--green); margin-left: 4px; }
+
+.projekt-pruh { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin: 4px 0 10px; }
+.projekt-pruh span:first-child { background: var(--bg-dark); }
+.projekt-pruh span:last-child { flex: 1; background: var(--accent); }
+.projekt-legenda { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--text-muted); margin-bottom: 14px; }
+.projekt-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.projekt-legenda-nakup { background: var(--bg-dark); }
+.projekt-legenda-reko { background: var(--accent); }
+.projekt-pozn { font-size: 13px; color: var(--text-muted); line-height: 1.6; max-width: 560px; }
+
+.projekt-radky { margin: 0 0 20px; }
+.projekt-radky > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.projekt-radky dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.projekt-radky a { color: var(--accent-text); }
+.projekt-radek-hlavni dd { font-family: 'Geist', sans-serif; font-size: 20px; color: var(--accent-text); }
+
+.projekt-byty { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 1fr); gap: 48px; align-items: start; }
+.projekt-strecha { height: 40px; background: var(--bg-dark); clip-path: polygon(4% 100%, 16% 0, 84% 0, 96% 100%); }
+.projekt-fasada { background: rgba(212, 165, 116, .16); border-inline: 3px solid var(--border-strong); border-bottom: 4px solid var(--bg-dark); padding: 12px; display: grid; gap: 10px; }
+.projekt-patro { display: grid; grid-template-columns: 52px repeat(2, minmax(0, 1fr)); gap: 10px; }
+.projekt-np { font-size: 12px; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; }
+.projekt-byt { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; display: grid; gap: 2px; min-width: 0; }
+.projekt-byt b { font-family: 'Geist', sans-serif; font-size: 15px; }
+.projekt-byt-meta { font-size: 12px; color: var(--text-muted); }
+.projekt-byt-najem { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.projekt-pill { font-size: 11px; font-weight: 700; color: var(--green); display: inline-flex; align-items: center; gap: 5px; }
+.projekt-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.projekt-sklep { border: 2px dashed var(--border-strong); border-top: none; background: var(--bg-card); padding: 10px 14px 10px 76px; font-size: 13px; color: var(--text-muted); }
+
+.projekt-reko-cislo { font-size: 17px; color: var(--text-muted); margin-bottom: 10px; }
+.projekt-reko-cislo strong { font-family: 'Geist', sans-serif; font-size: 26px; color: var(--text); }
+.projekt-reko-text { color: var(--text-muted); font-size: 16px; line-height: 1.7; max-width: 720px; margin-bottom: 20px; }
+.projekt-reko-seznam { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.projekt-reko-seznam li { font-size: 14px; padding: 7px 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); }
+.projekt-fotky { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.projekt-fotky figure { margin: 0; display: grid; gap: 8px; }
+.projekt-fotky img { width: 100%; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-sm); display: block; background: var(--border); }
+.projekt-fotky figcaption { font-size: 13px; color: var(--text-muted); }
+
+.projekt-housio { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.projekt-housio div { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+.projekt-housio h3 { font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.projekt-housio p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+.listing-cta-block .realizace-zpet a { color: var(--accent); }
+/* Tlačítka v tmavém bloku: obecné .btn-primary je černé a .btn-outline má tmavý
+   text — na tmavém pozadí byla obě neviditelná (týká se i /realizace). */
+.listing-cta-block .btn-primary { background: var(--accent); color: var(--text); }
+.listing-cta-block .btn-primary:hover { background: #fff; color: var(--text); }
+.listing-cta-block .btn-outline { color: #fff; border-color: rgba(255,255,255,.35); }
+.listing-cta-block .btn-outline:hover { background: #fff; color: var(--text); }
+
+@media (max-width: 900px) {
+    .projekt-karta { grid-template-columns: 1fr; }
+    .projekt-karta-foto { min-height: 0; aspect-ratio: 16 / 10; }
+    .projekt-dva, .projekt-byty { grid-template-columns: 1fr; gap: 36px; }
+    .projekt-fotky { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+    .projekt-karta-telo { padding: 22px 20px; }
+    .projekt-mini { gap: 6px; }
+    .projekt-mini div { padding: 10px; }
+    .projekt-mini strong { font-size: 16px; }
+    .projekt-patro { grid-template-columns: 38px repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .projekt-fasada { padding: 8px; }
+    .projekt-sklep { padding-left: 52px; }
+    .projekt-tabulka table { font-size: 13px; }
+    .projekt-tabulka th, .projekt-tabulka td { padding: 8px 5px; }
+    .projekt-tabulka th { white-space: normal; font-size: 10.5px; letter-spacing: .4px; vertical-align: bottom; }
+    .projekt-tabulka td:first-child { white-space: normal; }
+    .projekt-sekce { padding: 48px 0; }
+}

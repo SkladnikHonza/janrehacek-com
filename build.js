@@ -973,7 +973,7 @@ function renderRealizaceBlok(l) {
 }
 
 /** Stránka /realizace — uzavřené nabídky jako důkaz, ne jako archiv inzerátů. */
-function buildRealizace(listings, cardTpl) {
+function buildRealizace(listings, cardTpl, projekty = []) {
     // Stejný byt bývá v prodeji i v investicích — na realizacích jen jednou.
     const videno = new Set();
     const uzavrene = listings
@@ -1026,7 +1026,7 @@ ${cisla.map(([c, p, k]) => `            <div><strong>${c}</strong><span${k ? ` d
         </div>
     </div>
 </header>
-
+${renderProjektyBlok(projekty)}
 <section class="listings-section">
     <div class="container">
         <div class="realizace-mrizka">
@@ -1053,10 +1053,281 @@ ${karty}
     });
     html = html.replace(' class="active" data-i18n="nav.listings"', ' data-i18n="nav.listings"')
         .replace('<a href="/realizace" data-i18n="nav.realizace">', '<a href="/realizace" class="active" data-i18n="nav.realizace">');
+    if (projekty.length) html = html.replace('<script src="/assets/realizace-i18n.js" defer></script>', '<script src="/assets/realizace-i18n.js" defer></script>\n<script src="/assets/projekty-i18n.js" defer></script>');
     const dir = path.join(ROOT, 'realizace');
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html);
     console.log(`  → realizace/index.html  (${uzavrene.length} realizací)`);
+    return path.join(dir, 'index.html');
+}
+
+// ===== BĚŽÍCÍ PROJEKTY =====
+// Domy, které po rekonstrukci dál držíme a pronajímáme (ne nabídky).
+// Data: images/projekty/<slug>/info.md, stránka: /realizace/<slug>,
+// karta: blok „Běžící projekty“ nahoře na /realizace.
+// Texty se překládají v assets/projekty-i18n.js (pj.* a L.projekt.<slug>.*).
+
+const PROJEKTY_DIR = path.join(ROOT, 'images', 'projekty');
+const PROJEKT_CISLA = ['kupni_cena', 'rekonstrukce', 'pocet_bytu', 'byty_na_patro', 'plocha_bytu',
+    'plocha_sklepu', 'najem', 'pronajato_bytu', 'pojisteni_rocne'];
+
+function loadProjekty() {
+    if (!fs.existsSync(PROJEKTY_DIR)) return [];
+    const out = [];
+    for (const slug of fs.readdirSync(PROJEKTY_DIR).sort()) {
+        const file = path.join(PROJEKTY_DIR, slug, 'info.md');
+        if (!fs.existsSync(file)) continue;
+        const { data, body } = parseFrontmatter(fs.readFileSync(file, 'utf8'));
+        for (const k of ['title', 'nazev', 'location_short', 'investor', 'stav_k', ...PROJEKT_CISLA]) {
+            if (data[k] === undefined || data[k] === '') throw new Error(`projekty/${slug}/info.md: chybí pole „${k}:“`);
+        }
+        for (const k of PROJEKT_CISLA) {
+            const n = Number(String(data[k]).replace(/\s/g, ''));
+            if (!Number.isFinite(n)) throw new Error(`projekty/${slug}/info.md: „${k}:“ není číslo`);
+            data[k] = n;
+        }
+        const casti = {};
+        for (const kus of body.split(/^##\s+/m).slice(1)) {
+            const [nadpis, ...zbytek] = kus.split('\n');
+            casti[nadpis.trim()] = zbytek.join('\n').trim();
+        }
+        const fotky = fs.readdirSync(path.join(PROJEKTY_DIR, slug)).filter((f) => IMG_EXT.test(f)).sort();
+        if (!fotky.some((f) => COVER_NAME.test(f))) throw new Error(`projekty/${slug}: chybí titulní fotka 01-uvodni.*`);
+        out.push({ slug, ...data, casti, fotky, popisky: data.fotky || {} });
+    }
+    return out;
+}
+
+const nbsp = (s) => String(s).replace(/ /g, ' ');
+const tisice = (n) => nbsp(Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '));
+const procenta = (x, d = 2) => nbsp(x.toFixed(d).replace('.', ',') + ' %');
+
+/** Všechno, co se ze vstupních čísel dá spočítat — ať nikde nezůstane staré číslo. */
+function projektCisla(p) {
+    const investice = p.kupni_cena + p.rekonstrukce;
+    const plocha = p.pocet_bytu * p.plocha_bytu;
+    const mesicne = p.najem * p.pronajato_bytu;
+    const rocne = mesicne * 12;
+    return {
+        investice, plocha, mesicne, rocne,
+        hruby: rocne / investice * 100,
+        poPojisteni: (rocne - p.pojisteni_rocne) / investice * 100,
+        navratnost: investice / rocne,
+        obsazenost: Math.round(p.pronajato_bytu / p.pocet_bytu * 100),
+        podilNakupu: p.kupni_cena / investice * 100,
+        najemM2: Math.round(p.najem / p.plocha_bytu),
+        citlivost: [100, 95, 90].map((o) => ({ o, rocne: rocne * o / 100, vynos: rocne * o / 100 / investice * 100 })),
+    };
+}
+
+const projektUrl = (p) => `/realizace/${p.slug}`;
+const projektFoto = (p, f) => `/images/projekty/${p.slug}/${f}`;
+const projektCover = (p) => p.fotky.find((f) => COVER_NAME.test(f));
+
+/** Široká karta nahoře na /realizace. */
+function renderProjektKarta(p) {
+    const c = projektCisla(p);
+    const kp = `L.projekt.${p.slug}`;
+    return `            <a href="${projektUrl(p)}" class="projekt-karta">
+                <div class="projekt-karta-foto"><img src="${projektFoto(p, projektCover(p))}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async">
+                    <span class="realizace-karta-stitek" data-i18n="pj.badge">V provozu</span></div>
+                <div class="projekt-karta-telo">
+                    <div class="listing-card-location">${escapeHtml(p.location_short)}</div>
+                    <h3 data-i18n="${kp}.title">${escapeHtml(p.title)}</h3>
+                    <p class="projekt-karta-text" data-i18n="${kp}.perex">${escapeHtml(p.casti['Perex'] || '')}</p>
+                    <div class="projekt-mini">
+                        <div><strong>${nbsp(formatCzk(c.investice))}</strong><span data-i18n="pj.stat.invest">celková investice</span></div>
+                        <div><strong>${procenta(c.hruby)}</strong><span data-i18n="pj.stat.yield">hrubý roční výnos</span></div>
+                        <div><strong>${c.obsazenost}&nbsp;%</strong><span data-i18n="pj.stat.occ">obsazenost bytů</span></div>
+                    </div>
+                    <div class="realizace-fakta"><span data-i18n="pj.fakt.housio">Správa přes Housio</span><span>${escapeHtml(p.investor)}</span></div>
+                    <span class="listing-card-link" data-i18n="pj.link">Celý projekt →</span>
+                </div>
+            </a>`;
+}
+
+function renderProjektyBlok(projekty) {
+    if (!projekty.length) return '';
+    return `
+<section class="projekty-blok">
+    <div class="container">
+        <div class="section-eyebrow" data-i18n="pj.section">Běžící projekty</div>
+        <p class="projekty-blok-text" data-i18n="pj.section.text">Domy, které po rekonstrukci dál držíme a pronajímáme. Čísla jsou ze skutečného provozu.</p>
+${projekty.map(renderProjektKarta).join('\n')}
+    </div>
+</section>
+`;
+}
+
+/** Dům v řezu: patra shora dolů, byty vedle sebe, dole sklepy. */
+function renderProjektDum(p) {
+    const pater = Math.ceil(p.pocet_bytu / p.byty_na_patro);
+    const patra = [];
+    for (let f = pater; f >= 1; f--) {
+        const byty = [];
+        for (let b = (f - 1) * p.byty_na_patro + 1; b <= Math.min(f * p.byty_na_patro, p.pocet_bytu); b++) {
+            const pronajato = b <= p.pronajato_bytu;
+            byty.push(`<div class="projekt-byt"><b><span data-i18n="pj.unit">Byt</span> ${b}</b><span class="projekt-byt-meta">${escapeHtml(p.dispozice)} · ${p.plocha_bytu}&nbsp;m²</span><span class="projekt-byt-najem">${tisice(p.najem)}&nbsp;Kč</span>${pronajato ? '<span class="projekt-pill" data-i18n="rz.rented">Pronajato</span>' : ''}</div>`);
+        }
+        patra.push(`                <div class="projekt-patro"><span class="projekt-np" data-i18n="pj.np.${f}">${f}. NP</span>${byty.join('')}</div>`);
+    }
+    return `<div class="projekt-dum" role="img" aria-label="${p.pocet_bytu} bytů na ${pater} podlažích, ${p.pronajato_bytu} pronajato">
+            <div class="projekt-strecha"></div>
+            <div class="projekt-fasada">
+${patra.join('\n')}
+            </div>
+            <div class="projekt-sklep"><span data-i18n="pj.cellar">Suterén: sklepní kóje</span> ${p.pocet_bytu}&nbsp;×&nbsp;${p.plocha_sklepu}&nbsp;m²</div>
+        </div>`;
+}
+
+function buildProjekt(p) {
+    const c = projektCisla(p);
+    const kp = `L.projekt.${p.slug}`;
+    const reko = (p.casti['Rekonstrukce'] || '').split('\n');
+    const rekoText = reko.filter((r) => r.trim() && !/^\s*-\s/.test(r)).join(' ').trim();
+    const rekoBody = reko.filter((r) => /^\s*-\s/.test(r)).map((r) => r.replace(/^\s*-\s*/, '').trim());
+    const radek = (key, label, value, cls = '') => `<div${cls ? ` class="${cls}"` : ''}><dt data-i18n="${key}">${label}</dt><dd>${value}</dd></div>`;
+    const housio = [
+        ['pj.h1', 'Nájmy a cash flow', 'Předpisy, platby a čistý příjem celého domu na jednom místě.'],
+        ['pj.h2', 'Kontrola plateb', 'Housio porovná předpis s přijatou platbou a upozorní, kdo dluží.'],
+        ['pj.h3', 'Konce smluv', 'Upozornění e-mailem 30, 14, 7, 3 a 1 den předem.'],
+        ['pj.h4', 'Pojištění, revize a energie', 'Dodavatelé, čísla smluv a EAN pohromadě, na revize upozorní předem.'],
+        ['pj.h5', 'Doklady', 'Potvrzení o platbě v PDF a roční vyúčtování služeb.'],
+    ];
+
+    const telo = `<main id="obsah">
+
+<header class="page-header">
+    <div class="container">
+        <div class="page-header-eyebrow" data-i18n="pj.eyebrow">Běžící projekt</div>
+        <h1>${escapeHtml(p.nazev)}</h1>
+        <p class="page-header-text" data-i18n="${kp}.lead">${escapeHtml(p.casti['Úvod'] || '')}</p>
+        <div class="realizace-cisla">
+            <div><strong>${tisice(c.investice)}&nbsp;Kč</strong><span data-i18n="pj.stat.invest">celková investice</span></div>
+            <div><strong>${tisice(c.rocne)}&nbsp;Kč</strong><span data-i18n="pj.stat.rent">roční nájemné</span></div>
+            <div class="projekt-cislo-hlavni"><strong>${procenta(c.hruby)}</strong><span data-i18n="pj.stat.yield">hrubý roční výnos</span></div>
+            <div><strong>${c.obsazenost}&nbsp;%</strong><span data-i18n="pj.stat.occ">obsazenost bytů</span></div>
+        </div>
+        <p class="projekt-stav"><span data-i18n="pj.asof">Stav k</span> ${escapeHtml(p.stav_k)}</p>
+    </div>
+</header>
+
+<section class="projekt-sekce">
+    <div class="container projekt-dva">
+        <div>
+            <h2 class="projekt-h2" data-i18n="pj.invest.h">Investice</h2>
+            <div class="projekt-tabulka">
+                <table>
+                    <thead><tr><th data-i18n="pj.th.item">Položka</th><th data-i18n="pj.th.total">Celkem</th><th data-i18n="pj.th.unit">Na byt</th><th data-i18n="pj.th.m2">Na m²</th></tr></thead>
+                    <tbody>
+                        <tr><td data-i18n="pj.row.buy">Kupní cena</td><td>${tisice(p.kupni_cena)}</td><td>${tisice(p.kupni_cena / p.pocet_bytu)}</td><td>${tisice(p.kupni_cena / c.plocha)}</td></tr>
+                        <tr><td data-i18n="pj.row.reno">Rekonstrukce</td><td>${tisice(p.rekonstrukce)}</td><td>${tisice(p.rekonstrukce / p.pocet_bytu)}</td><td>${tisice(p.rekonstrukce / c.plocha)}</td></tr>
+                        <tr class="projekt-soucet"><td data-i18n="pj.th.total">Celkem</td><td>${tisice(c.investice)}</td><td>${tisice(c.investice / p.pocet_bytu)}</td><td>${tisice(c.investice / c.plocha)}</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="projekt-pruh" role="img" aria-label="Nákup ${procenta(c.podilNakupu, 1)}, rekonstrukce ${procenta(100 - c.podilNakupu, 1)}"><span style="width:${c.podilNakupu.toFixed(1)}%"></span><span></span></div>
+            <div class="projekt-legenda"><span><i class="projekt-legenda-nakup"></i><span data-i18n="pj.legend.buy">Nákup</span> ${procenta(c.podilNakupu, 1)}</span><span><i class="projekt-legenda-reko"></i><span data-i18n="pj.row.reno">Rekonstrukce</span> ${procenta(100 - c.podilNakupu, 1)}</span></div>
+            <p class="projekt-pozn" data-i18n="pj.invest.note">Částky v Kč. Cena za m² počítá s obytnou plochou bez sklepních kójí.</p>
+        </div>
+        <div>
+            <h2 class="projekt-h2" data-i18n="pj.yield.h">Výnos</h2>
+            <dl class="projekt-radky">
+                ${radek('pj.y.month', 'Měsíční nájemné', `${tisice(c.mesicne)}&nbsp;Kč`)}
+                ${radek('pj.y.year', 'Roční nájemné', `${tisice(c.rocne)}&nbsp;Kč`)}
+                ${radek('pj.y.gross', 'Hrubý roční výnos', procenta(c.hruby), 'projekt-radek-hlavni')}
+                ${radek('pj.y.ins', 'Pojištění domu za rok (kalkulace)', `−${tisice(p.pojisteni_rocne)}&nbsp;Kč`)}
+                ${radek('pj.y.net', 'Výnos po pojištění', procenta(c.poPojisteni))}
+                ${radek('pj.y.payback', 'Prostá návratnost z hrubého nájemného', `${c.navratnost.toFixed(1).replace('.', ',')}&nbsp;<span data-i18n="pj.years">roku</span>`)}
+            </dl>
+            <div class="projekt-tabulka">
+                <table>
+                    <thead><tr><th data-i18n="pj.sens.occ">Obsazenost</th><th data-i18n="pj.y.year">Roční nájemné</th><th data-i18n="pj.y.gross">Hrubý roční výnos</th></tr></thead>
+                    <tbody>
+${c.citlivost.map((s) => `                        <tr><td>${s.o}&nbsp;%${s.o === c.obsazenost ? ' <span class="projekt-dnes" data-i18n="pj.today">dnes</span>' : ''}</td><td>${tisice(s.rocne)}&nbsp;Kč</td><td>${procenta(s.vynos)}</td></tr>`).join('\n')}
+                    </tbody>
+                </table>
+            </div>
+            <p class="projekt-pozn" data-i18n="pj.yield.note">Výnos nezahrnuje daň z nemovitosti ani náklady na správu. Zálohy na služby a energie platí nájemníci navíc, proto se do výnosu nepočítají.</p>
+        </div>
+    </div>
+</section>
+
+<section class="projekt-sekce projekt-sekce-alt">
+    <div class="container">
+        <h2 class="projekt-h2" data-i18n="pj.units.h">Byty v domě</h2>
+        <div class="projekt-byty">
+        ${renderProjektDum(p)}
+        <dl class="projekt-radky">
+            ${radek('pj.p.disp', 'Dispozice', escapeHtml(p.dispozice))}
+            ${radek('pj.p.area', 'Plocha bytu', `${p.plocha_bytu}&nbsp;m² + ${p.plocha_sklepu}&nbsp;m² <span data-i18n="pj.p.cellar">sklep</span>`)}
+            ${radek('pj.p.total', 'Obytná plocha celkem', `${c.plocha}&nbsp;m²`)}
+            ${radek('pj.p.own', 'Vlastnictví', '<span data-i18n="pj.p.own.v">osobní, samostatné jednotky</span>')}
+            ${radek('pj.p.m2', 'Nájemné za m² měsíčně', `${c.najemM2}&nbsp;Kč`)}
+            ${radek('pj.p.let', 'Pronajato', `<span data-i18n="${kp}.pronajato">${escapeHtml(p.casti['Pronajato'] || '')}</span>`)}
+            ${radek('pj.p.investor', 'Investor', p.investor_web ? `<a href="${escapeHtml(p.investor_web)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.investor)}</a>` : escapeHtml(p.investor))}
+        </dl>
+        </div>
+    </div>
+</section>
+
+<section class="projekt-sekce">
+    <div class="container">
+        <h2 class="projekt-h2"><span data-i18n="pj.reno.h">Rekonstrukce</span> ${escapeHtml(p.rok_rekonstrukce || '')}</h2>
+        <p class="projekt-reko-cislo"><strong>${tisice(p.rekonstrukce)}&nbsp;Kč</strong> · ${tisice(p.rekonstrukce / p.pocet_bytu)}&nbsp;Kč <span data-i18n="pj.perunit">na byt</span></p>
+        ${rekoText ? `<p class="projekt-reko-text" data-i18n="${kp}.reno.text">${escapeHtml(rekoText)}</p>` : ''}
+        <ul class="projekt-reko-seznam">
+${rekoBody.map((t, i) => `            <li data-i18n="${kp}.reno.${i + 1}">${escapeHtml(t)}</li>`).join('\n')}
+        </ul>
+        <div class="projekt-fotky">
+${p.fotky.map((f) => {
+        const popisek = p.popisky[f] || '';
+        return `            <figure><img src="${projektFoto(p, f)}" alt="${escapeHtml(popisek)}"${popisek ? ` data-i18n-alt="T.${escapeHtml(popisek)}"` : ''} loading="lazy" decoding="async">${popisek ? `<figcaption${ti(popisek)}>${escapeHtml(popisek)}</figcaption>` : ''}</figure>`;
+    }).join('\n')}
+        </div>
+    </div>
+</section>
+
+<section class="projekt-sekce projekt-sekce-alt">
+    <div class="container">
+        <h2 class="projekt-h2" data-i18n="pj.housio.h">Správa přes Housio</h2>
+        <p class="projekt-reko-text" data-i18n="pj.housio.text">Nájmy celého domu spravujeme v aplikaci Housio, kterou vyvíjíme pro pronajímatele.</p>
+        <div class="projekt-housio">
+${housio.map(([k, t, d]) => `            <div><h3 data-i18n="${k}.t">${t}</h3><p data-i18n="${k}.d">${d}</p></div>`).join('\n')}
+        </div>
+        <p class="realizace-zpet"><a href="/housio" data-i18n="pj.housio.link">Více o Housiu →</a></p>
+    </div>
+</section>
+
+<section class="listing-cta-block">
+    <div class="container">
+        <div class="section-eyebrow" data-i18n="pj.cta.eyebrow">Hledáte podobnou investici?</div>
+        <h2 data-i18n="pj.cta.title">Ukážu vám, co právě nabízíme investorům.</h2>
+        <p data-i18n="pj.cta.text">Byty a domy s výnosem, často už pronajaté. Ozvu se obvykle do 24 hodin.</p>
+        <p><a href="/investors" class="btn btn-primary" data-i18n="rz.cta.invest">Aktuální investice</a> &nbsp; <a href="/investicni-strategie" class="btn btn-outline" data-i18n="nav.strategy">Investiční strategie</a></p>
+        <p class="realizace-zpet"><a href="/realizace" data-i18n="rz.back">← Všechny realizace</a></p>
+    </div>
+</section>
+
+`;
+    let html = readTemplate('listing-index.html');
+    html = html.slice(0, html.indexOf('<main id="obsah">')) + telo + html.slice(html.indexOf('</main>'));
+    html = renderTemplate(html, {
+        page_title: escapeHtml(`${p.nazev} — běžící projekt | Jan Řeháček`),
+        meta_description: escapeHtml(`Investiční projekt ${p.investor}: ${p.pocet_bytu} bytů ${p.dispozice} po rekonstrukci, investice ${formatCzk(c.investice)}, hrubý výnos ${procenta(c.hruby).replace(/ /g, ' ')}, obsazenost ${c.obsazenost} %, správa přes Housio.`),
+        canonical: SITE_URL + projektUrl(p),
+    });
+    html = html.replace('https://www.janrehacek.com/images/og-default.jpg', SITE_URL + projektFoto(p, projektCover(p)))
+        .replace(/<meta property="og:image:width" content="\d+">\s*<meta property="og:image:height" content="\d+">\s*/, '')
+        .replace(' class="active" data-i18n="nav.listings"', ' data-i18n="nav.listings"')
+        .replace('<a href="/realizace" data-i18n="nav.realizace">', '<a href="/realizace" class="active" data-i18n="nav.realizace">')
+        .replace('<script src="/assets/realizace-i18n.js" defer></script>', '<script src="/assets/realizace-i18n.js" defer></script>\n<script src="/assets/projekty-i18n.js" defer></script>');
+    const dir = path.join(ROOT, 'realizace', p.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    const out = path.join(dir, 'index.html');
+    fs.writeFileSync(out, html);
+    console.log(`  → realizace/${p.slug}/index.html  (běžící projekt)`);
+    return out;
 }
 
 // ===== DETAIL-PAGE PIECES =====
@@ -1885,7 +2156,7 @@ function loadTranslations() {
     };
     ctx.window = ctx;
     vm.createContext(ctx);
-    for (const f of ['assets/script.js', 'assets/listings-i18n.js', 'assets/realizace-i18n.js']) {
+    for (const f of ['assets/script.js', 'assets/listings-i18n.js', 'assets/realizace-i18n.js', 'assets/projekty-i18n.js']) {
         try {
             vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f, timeout: 5000 });
         } catch (e) {
@@ -2135,7 +2406,9 @@ function build() {
         console.log(`  → ${cfg.outputBase}/${l.slug}/index.html  (${l.gallery.length} photo${l.gallery.length === 1 ? '' : 's'})`);
     }
 
-    buildRealizace(listings, cardTpl);
+    const projekty = loadProjekty();
+    written.push(buildRealizace(listings, cardTpl, projekty));
+    for (const p of projekty) written.push(buildProjekt(p));
     if (doplnitPocet) { console.error(`✗ ${doplnitPocet}× „DOPLNIT“ — nevyplněné místo nesmí na ostrý web`); process.exit(1); }
 
     // Available (nova/aktivni) counts per type — the "X aktivních nabídek" labels on /nabidka.
@@ -2264,6 +2537,7 @@ function build() {
             .map(p => '/' + p.outputBase),
         ...listings.filter(l => !CLOSED.has(l.status)).map(listingUrl),
         '/realizace',
+        ...projekty.map(projektUrl),
     ];
     const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
