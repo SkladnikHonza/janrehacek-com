@@ -829,7 +829,9 @@ var data = {
     T[lang] = T[lang] || {};
     for (var k in data[lang]) T[lang][k] = data[lang][k];
   }
+  // <html lang> bývá i "zh-Hans" — slovník je ale pod "zh".
   if (typeof window.setLanguage === 'function') {
-    try { window.setLanguage(document.documentElement.getAttribute('lang') || 'cs'); } catch (e) {}
+    var aktivni = (document.documentElement.getAttribute('lang') || 'cs').split('-')[0];
+    try { window.setLanguage(aktivni); } catch (e) {}
   }
 })();
