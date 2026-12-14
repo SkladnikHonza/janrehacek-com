@@ -1132,6 +1132,18 @@ ${pripravovane.map(renderPripravovanyKarta).join('\n')}
 `;
 }
 
+/** Totéž jako blok výše, ale jako položka přes celou šířku mřížky nabídek
+ *  (/nabidka a /nabidka/prodej) — stojí za aktuálními nabídkami, před čarou
+ *  „Již není v nabídce“. */
+function renderPripravovaneVMrizce(pripravovane) {
+    if (!pripravovane.length) return '';
+    return `            <div class="listing-grid-projekty">
+                <div class="section-eyebrow" data-i18n="pp.section">Projekty v přípravě</div>
+                <p class="projekty-blok-text" data-i18n="pp.section.text">Domy, které připravujeme k rekonstrukci a prodeji. Každý projekt má vlastní web s půdorysy, vizualizacemi a 3D modelem.</p>
+${pripravovane.map(renderPripravovanyKarta).join('\n')}
+            </div>`;
+}
+
 // ===== BĚŽÍCÍ PROJEKTY =====
 // Domy, které po rekonstrukci dál držíme a pronajímáme (ne nabídky).
 // Data: images/projekty/<slug>/info.md, stránka: /realizace/<slug>,
@@ -2478,7 +2490,8 @@ function build() {
     }
 
     const projekty = loadProjekty();
-    written.push(buildRealizace(listings, cardTpl, projekty, loadPripravovane()));
+    const pripravovane = loadPripravovane();
+    written.push(buildRealizace(listings, cardTpl, projekty, pripravovane));
     for (const p of projekty) written.push(buildProjekt(p));
     if (doplnitPocet) { console.error(`✗ ${doplnitPocet}× „DOPLNIT“ — nevyplněné místo nesmí na ostrý web`); process.exit(1); }
 
@@ -2505,7 +2518,11 @@ function build() {
         // kde aktualni nabidka konci a kde zacina archiv.
         const kusy = [];
         let caraVlozena = false;
+        // Projekty v přípravě se prodávají → patří do Vše a Prodej, ne do Pronájmu.
+        const projektyBlok = (isNabidkaRoot || page.filter === 'prodej') ? renderPripravovaneVMrizce(pripravovane) : '';
+        let projektyVlozeny = !projektyBlok;
         for (const l of filtered) {
+            if (!projektyVlozeny && ZA_CAROU.has(l.status)) { kusy.push(projektyBlok); projektyVlozeny = true; }
             if (!caraVlozena && ZA_CAROU.has(l.status) && kusy.length) {
                 // Z archivu se dá udělat důkaz: kolik se prodalo a jak rychle.
                 // Průměr se počítá jen z nabídek, kde jsou data vyplněná —
@@ -2538,6 +2555,7 @@ function build() {
             }
             kusy.push(renderCard(l, cardTpl));
         }
+        if (!projektyVlozeny) kusy.push(projektyBlok);
         const cardsHtml = kusy.join('\n');
 
         const outDir = path.join(ROOT, page.outputBase);
@@ -2579,7 +2597,9 @@ function build() {
         };
 
         const out = path.join(outDir, 'index.html');
-        fs.writeFileSync(out, renderTemplate(tpl(page.template), replacements));
+        let indexHtml = renderTemplate(tpl(page.template), replacements);
+        if (projektyBlok) indexHtml = indexHtml.replace('<script src="/assets/realizace-i18n.js" defer></script>', '<script src="/assets/realizace-i18n.js" defer></script>\n<script src="/assets/projekty-i18n.js" defer></script>');
+        fs.writeFileSync(out, indexHtml);
         written.push(out);
         console.log(`  → ${page.outputBase}/index.html  (${filtered.length} card${filtered.length === 1 ? '' : 's'})`);
     }
