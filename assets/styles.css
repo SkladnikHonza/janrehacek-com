@@ -3873,6 +3873,9 @@ section.listing-detail-section { padding: 16px 0 72px; }
 /* ===== Běžící projekty (images/projekty → /realizace a /realizace/<slug>) ===== */
 .projekty-blok { padding: 56px 0 8px; }
 .projekty-blok-text { color: var(--text-muted); max-width: 640px; margin: -2px 0 22px; line-height: 1.65; }
+/* Projekty v přípravě (karta odkazuje na vlastní web projektu) */
+.projekt-stitek-priprava { background: var(--accent-text); }
+.realizace-fakta span span { padding: 0; background: none; border-radius: 0; font-size: inherit; }
 .projekt-karta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; transition: box-shadow .2s, transform .2s; }
 .projekt-karta:hover { box-shadow: 0 12px 30px rgba(15,17,21,.08); transform: translateY(-2px); }
 .projekt-karta-foto { position: relative; min-height: 340px; background: var(--border); }

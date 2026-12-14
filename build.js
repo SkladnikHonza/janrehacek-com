@@ -973,7 +973,7 @@ function renderRealizaceBlok(l) {
 }
 
 /** Stránka /realizace — uzavřené nabídky jako důkaz, ne jako archiv inzerátů. */
-function buildRealizace(listings, cardTpl, projekty = []) {
+function buildRealizace(listings, cardTpl, projekty = [], pripravovane = []) {
     // Stejný byt bývá v prodeji i v investicích — na realizacích jen jednou.
     const videno = new Set();
     const uzavrene = listings
@@ -1027,6 +1027,7 @@ ${cisla.map(([c, p, k]) => `            <div><strong>${c}</strong><span${k ? ` d
     </div>
 </header>
 ${renderProjektyBlok(projekty)}
+${renderPripravovaneBlok(pripravovane)}
 <section class="listings-section">
     <div class="container">
         <div class="realizace-mrizka">
@@ -1053,12 +1054,82 @@ ${karty}
     });
     html = html.replace(' class="active" data-i18n="nav.listings"', ' data-i18n="nav.listings"')
         .replace('<a href="/realizace" data-i18n="nav.realizace">', '<a href="/realizace" class="active" data-i18n="nav.realizace">');
-    if (projekty.length) html = html.replace('<script src="/assets/realizace-i18n.js" defer></script>', '<script src="/assets/realizace-i18n.js" defer></script>\n<script src="/assets/projekty-i18n.js" defer></script>');
+    if (projekty.length || pripravovane.length) html = html.replace('<script src="/assets/realizace-i18n.js" defer></script>', '<script src="/assets/realizace-i18n.js" defer></script>\n<script src="/assets/projekty-i18n.js" defer></script>');
     const dir = path.join(ROOT, 'realizace');
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html);
     console.log(`  → realizace/index.html  (${uzavrene.length} realizací)`);
     return path.join(dir, 'index.html');
+}
+
+// ===== PROJEKTY V PŘÍPRAVĚ =====
+// Domy, které teprve připravujeme k rekonstrukci a prodeji a mají vlastní web
+// (např. josefarohla.cz). Bez čísel z provozu a bez vlastní stránky na tomhle
+// webu — karta na /realizace odkazuje ven na web projektu.
+// Data: images/projekty-pripravovane/<slug>/info.md + 01-uvodni.*
+// Texty se překládají v assets/projekty-i18n.js (pp.* a L.pp.<slug>.*).
+
+const PRIPRAVOVANE_DIR = path.join(ROOT, 'images', 'projekty-pripravovane');
+
+function loadPripravovane() {
+    if (!fs.existsSync(PRIPRAVOVANE_DIR)) return [];
+    const out = [];
+    for (const slug of fs.readdirSync(PRIPRAVOVANE_DIR).sort()) {
+        const file = path.join(PRIPRAVOVANE_DIR, slug, 'info.md');
+        if (!fs.existsSync(file)) continue;
+        const { data, body } = parseFrontmatter(fs.readFileSync(file, 'utf8'));
+        for (const k of ['title', 'location_short', 'web', 'prodavajici',
+            's1_hodnota', 's1_popis', 's2_hodnota', 's2_popis', 's3_hodnota', 's3_popis']) {
+            if (data[k] === undefined || data[k] === '') throw new Error(`projekty-pripravovane/${slug}/info.md: chybí pole „${k}:“`);
+        }
+        if (!/^https:\/\/[^\s"'<>]+$/.test(data.web)) throw new Error(`projekty-pripravovane/${slug}/info.md: „web:“ musí být adresa https://…`);
+        const perex = (body.split(/^##\s+Perex\s*$/m)[1] || '').split(/^##\s+/m)[0].trim();
+        if (!perex) throw new Error(`projekty-pripravovane/${slug}/info.md: chybí část „## Perex“`);
+        const cover = fs.readdirSync(path.join(PRIPRAVOVANE_DIR, slug)).find((f) => COVER_NAME.test(f));
+        if (!cover) throw new Error(`projekty-pripravovane/${slug}: chybí titulní fotka 01-uvodni.*`);
+        out.push({ slug, ...data, perex, cover, vizualizace: String(data.vizualizace).toLowerCase() === 'true' });
+    }
+    return out;
+}
+
+/** Široká karta projektu v přípravě — odkaz na jeho vlastní web. */
+function renderPripravovanyKarta(p) {
+    const kp = `L.pp.${p.slug}`;
+    const domena = p.web.replace(/^https:\/\//, '').replace(/\/$/, '');
+    const cislo = (n) => {
+        const v = p[`s${n}_hodnota`];
+        // Čistě číselné hodnoty (9, 129–136 m²) se nepřekládají, slovní ano.
+        const slovni = /[a-zá-ž]{3,}/i.test(v.replace(/m²/g, ''));
+        return `<div><strong${slovni ? ` data-i18n="${kp}.s${n}.v"` : ''}>${escapeHtml(v)}</strong><span data-i18n="${kp}.s${n}.l">${escapeHtml(p[`s${n}_popis`])}</span></div>`;
+    };
+    return `            <a href="${escapeHtml(p.web)}" class="projekt-karta" target="_blank" rel="noopener">
+                <div class="projekt-karta-foto"><img src="/images/projekty-pripravovane/${p.slug}/${p.cover}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async">
+                    <span class="realizace-karta-stitek projekt-stitek-priprava" data-i18n="pp.badge">V přípravě</span>${p.vizualizace ? `
+                    <span class="listing-watermark listing-watermark-card" aria-hidden="true" data-i18n="listing.detail.visualization_badge">Vizualizace po rekonstrukci</span>` : ''}</div>
+                <div class="projekt-karta-telo">
+                    <div class="listing-card-location">${escapeHtml(p.location_short)}</div>
+                    <h3 data-i18n="${kp}.title">${escapeHtml(p.title)}</h3>
+                    <p class="projekt-karta-text" data-i18n="${kp}.perex">${escapeHtml(p.perex)}</p>
+                    <div class="projekt-mini">
+                        ${[1, 2, 3].map(cislo).join('\n                        ')}
+                    </div>
+                    <div class="realizace-fakta"><span><span data-i18n="pp.seller">Prodávající:</span> ${escapeHtml(p.prodavajici)}</span><span data-i18n="pp.fakt.3d">3D model a vizualizace</span></div>
+                    <span class="listing-card-link"><span data-i18n="pp.link">Web projektu</span> ${escapeHtml(domena)} ↗</span>
+                </div>
+            </a>`;
+}
+
+function renderPripravovaneBlok(pripravovane) {
+    if (!pripravovane.length) return '';
+    return `
+<section class="projekty-blok projekty-blok-priprava">
+    <div class="container">
+        <div class="section-eyebrow" data-i18n="pp.section">Projekty v přípravě</div>
+        <p class="projekty-blok-text" data-i18n="pp.section.text">Domy, které připravujeme k rekonstrukci a prodeji. Každý projekt má vlastní web s půdorysy, vizualizacemi a 3D modelem.</p>
+${pripravovane.map(renderPripravovanyKarta).join('\n')}
+    </div>
+</section>
+`;
 }
 
 // ===== BĚŽÍCÍ PROJEKTY =====
@@ -2407,7 +2478,7 @@ function build() {
     }
 
     const projekty = loadProjekty();
-    written.push(buildRealizace(listings, cardTpl, projekty));
+    written.push(buildRealizace(listings, cardTpl, projekty, loadPripravovane()));
     for (const p of projekty) written.push(buildProjekt(p));
     if (doplnitPocet) { console.error(`✗ ${doplnitPocet}× „DOPLNIT“ — nevyplněné místo nesmí na ostrý web`); process.exit(1); }
 

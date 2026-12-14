@@ -1,6 +1,7 @@
 /* Překlady pro Běžící projekty (images/projekty → /realizace a /realizace/<slug>).
    Čeština je přímo v HTML. Generováno jednorázově, upravuj klidně ručně.
-   Klíče pj.* jsou obecné popisky, L.projekt.<slug>.* texty konkrétního projektu. */
+   Klíče pj.* jsou obecné popisky, L.projekt.<slug>.* texty konkrétního projektu.
+   Projekty v přípravě (images/projekty-pripravovane): pp.* a L.pp.<slug>.*. */
 (function () {
 var data = {
  "sk": {
@@ -83,7 +84,19 @@ var data = {
   "T.Obývací pokoj": "Obývačka",
   "T.Kuchyň": "Kuchyňa",
   "T.Koupelna": "Kúpeľňa",
-  "T.Pokoj": "Izba"
+  "T.Pokoj": "Izba",
+  "pp.section": "Projekty v príprave",
+  "pp.section.text": "Domy, ktoré pripravujeme na rekonštrukciu a predaj. Každý projekt má vlastný web s pôdorysmi, vizualizáciami a 3D modelom.",
+  "pp.badge": "V príprave",
+  "pp.link": "Web projektu",
+  "pp.seller": "Predávajúci:",
+  "pp.fakt.3d": "3D model a vizualizácie",
+  "L.pp.petrvald-josefa-rohla.title": "Radové domy Josefa Rohla — 9 domov so záhradou",
+  "L.pp.petrvald-josefa-rohla.perex": "Tri domy z pôvodnej kolónie v Petřvalde, po rekonštrukcii deväť poschodových radových domov. Každý má podkrovie s dvoma spálňami, vlastnú záhradu na juh a dve parkovacie miesta.",
+  "L.pp.petrvald-josefa-rohla.s1.l": "radových domov v troch budovách",
+  "L.pp.petrvald-josefa-rohla.s2.l": "plocha domu vrátane podkrovia",
+  "L.pp.petrvald-josefa-rohla.s3.v": "Záhrada + 2 miesta",
+  "L.pp.petrvald-josefa-rohla.s3.l": "pri každom dome"
  },
  "en": {
   "pj.section": "Running projects",
@@ -165,7 +178,19 @@ var data = {
   "T.Obývací pokoj": "Living room",
   "T.Kuchyň": "Kitchen",
   "T.Koupelna": "Bathroom",
-  "T.Pokoj": "Room"
+  "T.Pokoj": "Room",
+  "pp.section": "Projects in preparation",
+  "pp.section.text": "Buildings we are preparing for renovation and sale. Each project has its own website with floor plans, visualisations and a 3D model.",
+  "pp.badge": "In preparation",
+  "pp.link": "Project website",
+  "pp.seller": "Seller:",
+  "pp.fakt.3d": "3D model and visualisations",
+  "L.pp.petrvald-josefa-rohla.title": "Josefa Rohla terraced houses — 9 homes with gardens",
+  "L.pp.petrvald-josefa-rohla.perex": "Three buildings from the original housing colony in Petřvald, becoming nine two-storey terraced houses after renovation. Each has an attic with two bedrooms, its own south-facing garden and two parking spaces.",
+  "L.pp.petrvald-josefa-rohla.s1.l": "terraced houses in three buildings",
+  "L.pp.petrvald-josefa-rohla.s2.l": "floor area including the attic",
+  "L.pp.petrvald-josefa-rohla.s3.v": "Garden + 2 spaces",
+  "L.pp.petrvald-josefa-rohla.s3.l": "with every house"
  },
  "de": {
   "pj.section": "Laufende Projekte",
@@ -247,7 +272,19 @@ var data = {
   "T.Obývací pokoj": "Wohnzimmer",
   "T.Kuchyň": "Küche",
   "T.Koupelna": "Badezimmer",
-  "T.Pokoj": "Zimmer"
+  "T.Pokoj": "Zimmer",
+  "pp.section": "Projekte in Vorbereitung",
+  "pp.section.text": "Häuser, die wir für Sanierung und Verkauf vorbereiten. Jedes Projekt hat eine eigene Website mit Grundrissen, Visualisierungen und 3D-Modell.",
+  "pp.badge": "In Vorbereitung",
+  "pp.link": "Projektwebsite",
+  "pp.seller": "Verkäufer:",
+  "pp.fakt.3d": "3D-Modell und Visualisierungen",
+  "L.pp.petrvald-josefa-rohla.title": "Reihenhäuser Josefa Rohla — 9 Häuser mit Garten",
+  "L.pp.petrvald-josefa-rohla.perex": "Drei Häuser aus der ursprünglichen Siedlung in Petřvald, nach der Sanierung neun zweigeschossige Reihenhäuser. Jedes hat ein Dachgeschoss mit zwei Schlafzimmern, einen eigenen Südgarten und zwei Stellplätze.",
+  "L.pp.petrvald-josefa-rohla.s1.l": "Reihenhäuser in drei Gebäuden",
+  "L.pp.petrvald-josefa-rohla.s2.l": "Wohnfläche inkl. Dachgeschoss",
+  "L.pp.petrvald-josefa-rohla.s3.v": "Garten + 2 Stellplätze",
+  "L.pp.petrvald-josefa-rohla.s3.l": "bei jedem Haus"
  },
  "fr": {
   "pj.section": "Projets en exploitation",
@@ -329,7 +366,19 @@ var data = {
   "T.Obývací pokoj": "Séjour",
   "T.Kuchyň": "Cuisine",
   "T.Koupelna": "Salle de bains",
-  "T.Pokoj": "Chambre"
+  "T.Pokoj": "Chambre",
+  "pp.section": "Projets en préparation",
+  "pp.section.text": "Des maisons que nous préparons pour la rénovation et la vente. Chaque projet a son propre site avec plans, visualisations et modèle 3D.",
+  "pp.badge": "En préparation",
+  "pp.link": "Site du projet",
+  "pp.seller": "Vendeur :",
+  "pp.fakt.3d": "Modèle 3D et visualisations",
+  "L.pp.petrvald-josefa-rohla.title": "Maisons mitoyennes Josefa Rohla — 9 maisons avec jardin",
+  "L.pp.petrvald-josefa-rohla.perex": "Trois bâtiments de l’ancien lotissement de Petřvald, qui deviennent après rénovation neuf maisons mitoyennes à étage. Chacune a des combles avec deux chambres, son propre jardin orienté au sud et deux places de parking.",
+  "L.pp.petrvald-josefa-rohla.s1.l": "maisons mitoyennes dans trois bâtiments",
+  "L.pp.petrvald-josefa-rohla.s2.l": "surface avec les combles",
+  "L.pp.petrvald-josefa-rohla.s3.v": "Jardin + 2 places",
+  "L.pp.petrvald-josefa-rohla.s3.l": "pour chaque maison"
  },
  "it": {
   "pj.section": "Progetti in corso",
@@ -411,7 +460,19 @@ var data = {
   "T.Obývací pokoj": "Soggiorno",
   "T.Kuchyň": "Cucina",
   "T.Koupelna": "Bagno",
-  "T.Pokoj": "Camera"
+  "T.Pokoj": "Camera",
+  "pp.section": "Progetti in preparazione",
+  "pp.section.text": "Case che stiamo preparando per la ristrutturazione e la vendita. Ogni progetto ha un proprio sito con planimetrie, visualizzazioni e modello 3D.",
+  "pp.badge": "In preparazione",
+  "pp.link": "Sito del progetto",
+  "pp.seller": "Venditore:",
+  "pp.fakt.3d": "Modello 3D e visualizzazioni",
+  "L.pp.petrvald-josefa-rohla.title": "Case a schiera Josefa Rohla — 9 case con giardino",
+  "L.pp.petrvald-josefa-rohla.perex": "Tre edifici dell’originario quartiere di Petřvald che, dopo la ristrutturazione, diventano nove case a schiera su due piani. Ognuna ha una mansarda con due camere, un giardino privato esposto a sud e due posti auto.",
+  "L.pp.petrvald-josefa-rohla.s1.l": "case a schiera in tre edifici",
+  "L.pp.petrvald-josefa-rohla.s2.l": "superficie inclusa la mansarda",
+  "L.pp.petrvald-josefa-rohla.s3.v": "Giardino + 2 posti auto",
+  "L.pp.petrvald-josefa-rohla.s3.l": "per ogni casa"
  },
  "es": {
   "pj.section": "Proyectos en marcha",
@@ -493,7 +554,19 @@ var data = {
   "T.Obývací pokoj": "Salón",
   "T.Kuchyň": "Cocina",
   "T.Koupelna": "Baño",
-  "T.Pokoj": "Habitación"
+  "T.Pokoj": "Habitación",
+  "pp.section": "Proyectos en preparación",
+  "pp.section.text": "Casas que estamos preparando para su reforma y venta. Cada proyecto tiene su propia web con planos, visualizaciones y modelo 3D.",
+  "pp.badge": "En preparación",
+  "pp.link": "Web del proyecto",
+  "pp.seller": "Vendedor:",
+  "pp.fakt.3d": "Modelo 3D y visualizaciones",
+  "L.pp.petrvald-josefa-rohla.title": "Casas adosadas Josefa Rohla — 9 viviendas con jardín",
+  "L.pp.petrvald-josefa-rohla.perex": "Tres edificios de la antigua colonia de Petřvald que, tras la reforma, se convierten en nueve casas adosadas de dos plantas. Cada una tiene buhardilla con dos dormitorios, jardín propio orientado al sur y dos plazas de aparcamiento.",
+  "L.pp.petrvald-josefa-rohla.s1.l": "casas adosadas en tres edificios",
+  "L.pp.petrvald-josefa-rohla.s2.l": "superficie con buhardilla",
+  "L.pp.petrvald-josefa-rohla.s3.v": "Jardín + 2 plazas",
+  "L.pp.petrvald-josefa-rohla.s3.l": "en cada casa"
  },
  "pl": {
   "pj.section": "Projekty w toku",
@@ -575,7 +648,19 @@ var data = {
   "T.Obývací pokoj": "Salon",
   "T.Kuchyň": "Kuchnia",
   "T.Koupelna": "Łazienka",
-  "T.Pokoj": "Pokój"
+  "T.Pokoj": "Pokój",
+  "pp.section": "Projekty w przygotowaniu",
+  "pp.section.text": "Domy, które przygotowujemy do remontu i sprzedaży. Każdy projekt ma własną stronę z rzutami, wizualizacjami i modelem 3D.",
+  "pp.badge": "W przygotowaniu",
+  "pp.link": "Strona projektu",
+  "pp.seller": "Sprzedający:",
+  "pp.fakt.3d": "Model 3D i wizualizacje",
+  "L.pp.petrvald-josefa-rohla.title": "Domy szeregowe Josefa Rohla — 9 domów z ogrodem",
+  "L.pp.petrvald-josefa-rohla.perex": "Trzy budynki z dawnej kolonii w Petřvaldzie, po remoncie dziewięć piętrowych domów szeregowych. Każdy ma poddasze z dwiema sypialniami, własny ogród od południa i dwa miejsca parkingowe.",
+  "L.pp.petrvald-josefa-rohla.s1.l": "domów szeregowych w trzech budynkach",
+  "L.pp.petrvald-josefa-rohla.s2.l": "powierzchnia z poddaszem",
+  "L.pp.petrvald-josefa-rohla.s3.v": "Ogród + 2 miejsca",
+  "L.pp.petrvald-josefa-rohla.s3.l": "przy każdym domu"
  },
  "ru": {
   "pj.section": "Действующие проекты",
@@ -657,7 +742,19 @@ var data = {
   "T.Obývací pokoj": "Гостиная",
   "T.Kuchyň": "Кухня",
   "T.Koupelna": "Ванная комната",
-  "T.Pokoj": "Комната"
+  "T.Pokoj": "Комната",
+  "pp.section": "Проекты в подготовке",
+  "pp.section.text": "Дома, которые мы готовим к реконструкции и продаже. У каждого проекта есть свой сайт с планировками, визуализациями и 3D-моделью.",
+  "pp.badge": "В подготовке",
+  "pp.link": "Сайт проекта",
+  "pp.seller": "Продавец:",
+  "pp.fakt.3d": "3D-модель и визуализации",
+  "L.pp.petrvald-josefa-rohla.title": "Таунхаусы Josefa Rohla — 9 домов с садом",
+  "L.pp.petrvald-josefa-rohla.perex": "Три дома из старой колонии в Petřvald, после реконструкции — девять двухэтажных таунхаусов. В каждом мансарда с двумя спальнями, собственный сад на юг и два парковочных места.",
+  "L.pp.petrvald-josefa-rohla.s1.l": "таунхаусов в трёх зданиях",
+  "L.pp.petrvald-josefa-rohla.s2.l": "площадь дома с мансардой",
+  "L.pp.petrvald-josefa-rohla.s3.v": "Сад + 2 места",
+  "L.pp.petrvald-josefa-rohla.s3.l": "у каждого дома"
  },
  "ja": {
   "pj.section": "運営中のプロジェクト",
@@ -739,7 +836,19 @@ var data = {
   "T.Obývací pokoj": "リビング",
   "T.Kuchyň": "キッチン",
   "T.Koupelna": "浴室",
-  "T.Pokoj": "居室"
+  "T.Pokoj": "居室",
+  "pp.section": "準備中のプロジェクト",
+  "pp.section.text": "改修と販売に向けて準備中の物件です。各プロジェクトには、間取り図・ビジュアライゼーション・3Dモデルを掲載した専用サイトがあります。",
+  "pp.badge": "準備中",
+  "pp.link": "プロジェクトサイト",
+  "pp.seller": "売主：",
+  "pp.fakt.3d": "3Dモデルとビジュアライゼーション",
+  "L.pp.petrvald-josefa-rohla.title": "Josefa Rohla のテラスハウス — 庭付き9戸",
+  "L.pp.petrvald-josefa-rohla.perex": "Petřvald の旧コロニーにある3棟を改修し、2階建てのテラスハウス9戸にします。各戸に寝室2室の屋根裏階、南向きの専用庭、駐車スペース2台分があります。",
+  "L.pp.petrvald-josefa-rohla.s1.l": "戸のテラスハウス（3棟）",
+  "L.pp.petrvald-josefa-rohla.s2.l": "屋根裏階を含む床面積",
+  "L.pp.petrvald-josefa-rohla.s3.v": "庭＋駐車2台",
+  "L.pp.petrvald-josefa-rohla.s3.l": "各戸に"
  },
  "zh": {
   "pj.section": "运营中的项目",
@@ -821,7 +930,19 @@ var data = {
   "T.Obývací pokoj": "客厅",
   "T.Kuchyň": "厨房",
   "T.Koupelna": "浴室",
-  "T.Pokoj": "房间"
+  "T.Pokoj": "房间",
+  "pp.section": "筹备中的项目",
+  "pp.section.text": "我们正在为翻新和出售做准备的房屋。每个项目都有独立网站，提供平面图、效果图和 3D 模型。",
+  "pp.badge": "筹备中",
+  "pp.link": "项目网站",
+  "pp.seller": "卖方：",
+  "pp.fakt.3d": "3D 模型和效果图",
+  "L.pp.petrvald-josefa-rohla.title": "Josefa Rohla 联排住宅 — 9 套带花园的房屋",
+  "L.pp.petrvald-josefa-rohla.perex": "Petřvald 原有住宅区中的三栋房屋，翻新后成为九套两层联排住宅。每套都有带两间卧室的阁楼、朝南的私家花园和两个停车位。",
+  "L.pp.petrvald-josefa-rohla.s1.l": "套联排住宅，分布在三栋楼中",
+  "L.pp.petrvald-josefa-rohla.s2.l": "含阁楼的房屋面积",
+  "L.pp.petrvald-josefa-rohla.s3.v": "花园 + 2 个车位",
+  "L.pp.petrvald-josefa-rohla.s3.l": "每套住宅配备"
  }
 };
   var T = window.translations || (window.translations = {});
