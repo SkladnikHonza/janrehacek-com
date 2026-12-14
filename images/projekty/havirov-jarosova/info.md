@@ -26,10 +26,11 @@ pronajato_bytu: 8
 pojisteni_rocne: 8702
 # Popisky fotek. Titulní fotka se jmenuje 01-uvodni.*
 fotky:
-  01-uvodni.jpg: Obývací pokoj
-  02-kuchyn.jpg: Kuchyň
-  03-koupelna.jpg: Koupelna
-  04-pokoj.jpg: Pokoj
+  01-uvodni.jpg: Dům
+  02-obyvaci-pokoj.jpg: Obývací pokoj
+  03-kuchyn.jpg: Kuchyň
+  04-koupelna.jpg: Koupelna
+  05-pokoj.jpg: Pokoj
 ---
 
 ## Perex
