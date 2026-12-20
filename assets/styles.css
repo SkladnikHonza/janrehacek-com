@@ -3719,6 +3719,9 @@ select:-webkit-autofill {
     .makler-grid { grid-template-columns: 1fr; gap: 18px; }
 }
 
+/* Poznámka pod galerií. Výraznější než popisek půdorysu, má si jí člověk všimnout. */
+.listing-fotky-pozn { margin-top: 18px; font-size: 15.5px; line-height: 1.6; font-weight: 500; color: var(--text); max-width: 76ch; }
+
 /* ===== FILM ===== */
 
 /* Film je na šířku přes celý sloupec. Video na výšku se řídí oknem, ať se

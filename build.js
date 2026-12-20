@@ -756,7 +756,8 @@ ${tiles}
                 <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 3h6v6H3V3zm8 0h6v6h-6V3zM3 11h6v6H3v-6zm8 0h6v6h-6v-6z"/></svg>
                 <span data-i18n-key="listings.photos" data-i18n-count="${images.length}">${escapeHtml(pluralizePhotos(images.length))}</span>
             </button>
-        </div>`;
+        </div>${l.fotky_note ? `
+        <p class="listing-fotky-pozn"${ti(l.fotky_note)}>${escapeHtml(l.fotky_note)}</p>` : ''}`;
 }
 
 function renderCardBadge(l) {
@@ -901,7 +902,7 @@ function renderVideo(l) {
         <video class="listing-video" controls playsinline preload="none"${poster ? ` poster="${poster}"` : ''}${dimsAttr(dim)} aria-label="${escapeHtml(`${l.title} — film`)}">
             <source src="${imgUrl(l, l.video.file)}" type="video/mp4">
         </video>${l.video_ai ? `
-        <p class="listing-pudorys-pozn" data-i18n="listing.detail.video_ai">Film je vizualizace: vytvořila ho umělá inteligence podle skutečných výkresů a fotek domu. Stavba od základů, nábytek a okolí domu jsou ilustrační.</p>` : ''}
+        <p class="listing-pudorys-pozn" data-i18n="listing.detail.video_ai">Dům i byt skutečně stojí, jejich vzhled ve filmu vychází z reality. Stavbu od základů, nábytek a okolí dotvořila umělá inteligence.</p>` : ''}
     </div>
 </section>
 
@@ -1902,6 +1903,9 @@ function readListing(type, slug, errors) {
         // Poznamka pod pudorysem. Pouziva se, kdyz se plocha na vykresu lisi
         // od smluvni — vykres byva prekresleny a neni meritkem.
         pudorys_note: str(data.pudorys_note),
+        // Poznamka hned pod galerii, napr. ze nejde o vizualizaci. Psat jen to,
+        // co na fotkach opravdu plati — kupujici na ni spoleha.
+        fotky_note: str(data.fotky_note),
         // Realizace (NÁVRH): krátká fakta do karty a hlavičky příběhu.
         realizace: data.realizace || null,
         realizace_pribeh: sections.realizace_pribeh || '',

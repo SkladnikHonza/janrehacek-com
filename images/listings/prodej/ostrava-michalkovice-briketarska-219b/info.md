@@ -24,6 +24,10 @@ condition: Po rekonstrukci
 energy_class: "C"
 short_description: Polovina domu v Michálkovicích s vlastním vchodem a zahradou 152 m². Byt 3+kk po rekonstrukci — 75 m² v přízemí a 38 m² v suterénu, kuchyň s ostrůvkem, krbová kamna a dvě koupelny.
 cover_is_visualization: false
+# Porovnano s puvodnimi fotkami 20. 12. 2026: 16 snimku interieru sedi, na fotce
+# domu zvenku je navic dodelana dlazba a druhe dvere. Az bude hotovo, vyfotit znovu
+# a druhou vetu smazat.
+fotky_note: Skutečný byt, ne vizualizace: interiér na fotkách odpovídá realitě. Na fotce domu zvenku je okolí upravené do podoby po dokončení.
 # film.mp4 vytvorila AI podle vykresu a fotek — pod filmem to musi byt napsane.
 video_ai: true
 pudorys_note: Půdorysy jsou překreslené z pasportu domu z října 2026 a slouží k orientaci v rozvržení. Závazná je podlahová plocha podle prohlášení vlastníka.
