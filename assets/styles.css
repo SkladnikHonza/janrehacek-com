@@ -1274,6 +1274,8 @@ a.logo:hover { opacity: 0.7; }
     object-fit: cover;
     display: block;
 }
+/* Nabídka, která ještě nemá fotky: nižší tmavá hlavička jen s textem. */
+.listing-hero.is-bez-fotky { height: 380px; padding: 0; }
 .listing-hero-overlay {
     position: absolute;
     inset: 0;
@@ -3715,6 +3717,21 @@ select:-webkit-autofill {
 
 @media (max-width: 900px) {
     .makler-grid { grid-template-columns: 1fr; gap: 18px; }
+}
+
+/* ===== FILM ===== */
+
+/* Film je na šířku přes celý sloupec. Video na výšku se řídí oknem, ať se
+   celé i s ovládáním vejde na obrazovku bez posouvání. */
+.listing-video-sekce { padding: 8px 0 72px; }
+.listing-video {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(82vh, 760px);
+    border-radius: var(--radius);
+    background: var(--bg-dark);
 }
 
 /* Poznamka pod pudorysem. Objevi se jen tam, kde je v info.md vyplnena —

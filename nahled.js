@@ -35,7 +35,7 @@ const TYPY = {
     '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
     '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
     '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp',
-    '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
+    '.mp4': 'video/mp4', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
     '.woff': 'font/woff', '.woff2': 'font/woff2', '.pdf': 'application/pdf',
 };
 
@@ -51,6 +51,21 @@ const soubor = (rel) => {
     if (!cela.startsWith(KOREN)) return null;
     try { return fs.statSync(cela).isFile() ? cela : null; } catch { return null; }
 };
+
+/** Video po částech (hlavička Range) — bez toho ho Safari nepřehraje a nejde v něm posouvat. */
+function posliVideo(req, res, cesta) {
+    const velikost = fs.statSync(cesta).size;
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    let od = 0, do_ = velikost - 1;
+    if (m && m[1]) { od = Number(m[1]); if (m[2]) do_ = Math.min(Number(m[2]), do_); }
+    else if (m && m[2]) od = Math.max(0, velikost - Number(m[2]));
+    if (od > do_) { res.writeHead(416, { 'Content-Range': `bytes */${velikost}` }); return res.end(); }
+    res.writeHead(m ? 206 : 200, {
+        'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Content-Length': do_ - od + 1,
+        'Cache-Control': 'no-store', ...(m ? { 'Content-Range': `bytes ${od}-${do_}/${velikost}` } : {}),
+    });
+    fs.createReadStream(cesta, { start: od, end: do_ }).on('error', () => res.destroy()).pipe(res);
+}
 
 function posli(res, kod, cesta) {
     let telo = fs.readFileSync(cesta);
@@ -150,7 +165,8 @@ const server = http.createServer(async (req, res) => {
             res.writeHead(308, { Location: '/' + rel.slice(0, -5) }).end();
             return;
         }
-        posli(res, 200, nalez);
+        if (/\.mp4$/i.test(nalez)) posliVideo(req, res, nalez);
+        else posli(res, 200, nalez);
         return;
     }
 

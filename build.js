@@ -52,6 +52,10 @@ const COVER_NAME = /^01-uvodni\.(jpe?g|png|webp)$/i;
 // Půdorys nepatří mezi fotky — vypadal by jako špatně vyfocený pokoj.
 // Stačí ho pojmenovat pudorys.jpg (nebo pudorys-2.jpg, když je pater víc).
 const PUDORYS_NAME = /^pudorys(-\d+)?\.(jpe?g|png|webp)$/i;
+// Film o nemovitosti: film.mp4 a k němu úvodní snímek film.jpg.
+// Snímek do galerie nespadne, je to jen obrázek před spuštěním videa.
+const VIDEO_FILE = 'film.mp4';
+const VIDEO_POSTER = /^film\.(jpe?g|png|webp)$/i;
 
 // Smaller copies of every listing photo: width → JPEG quality.
 const VARIANT_DIR = '_nahled';
@@ -484,7 +488,7 @@ function renderInfoPanel(l) {
     ).join('\n');
 
     const priceText = l.price || 'Cena na vyžádání';
-    const priceAttr = l.price ? '' : ' data-i18n="listings.info.priceOnRequest"';
+    const priceAttr = priceText === 'Cena na vyžádání' ? ' data-i18n="listings.info.priceOnRequest"' : '';
 
     return `                <div class="listing-info-pricelabel" data-i18n="${priceLabelKey}">${priceLabel}</div>
                 <div class="listing-info-price"${priceAttr}>${escapeHtml(priceText)}</div>
@@ -698,7 +702,7 @@ function pluralizePhotos(n) {
  */
 function renderGallery(l, heroRibbon) {
     const images = l.gallery;
-    if (!images.length) return '            <!-- No gallery photos -->';
+    if (!images.length && !l.pudorysy.length) return '            <!-- No gallery photos -->';
     const title = l.title;
     const titleEsc = escapeHtml(title);
     const visible = images.slice(0, 5);
@@ -716,6 +720,8 @@ function renderGallery(l, heroRibbon) {
         return item;
     });
     const dataAttr = escapeHtml(JSON.stringify(galleryData));
+    // Bez fotek zbude jen seznam půdorysů pro prohlížeč obrázků, nic viditelného.
+    if (!images.length) return `<div class="listing-gallery" data-gallery="${dataAttr}" style="display:none"></div>`;
 
     const watermarkBadge = '<span class="listing-watermark" aria-hidden="true" data-i18n="listing.detail.visualization_badge">Vizualizace po rekonstrukci</span>';
 
@@ -788,7 +794,12 @@ function renderCardMeta(l) {
 
 /** Card cover: 800px copy + srcset with the original; falls back to the original alone. */
 function cardImage(l) {
-    if (!l.cover) return { src: '/images/og-default.jpg', srcset: '', dims: '' };
+    if (!l.cover) {
+        // Nabídka zatím bez fotek: na kartu jde půdorys. Celý, ne oříznutý.
+        const plan = l.pudorysy[0] && (variant(l, l.pudorysy[0], 800) || { url: imgUrl(l, l.pudorysy[0]) });
+        if (plan) return { src: plan.url, srcset: '', dims: `${dimsAttr(plan)} style="object-fit:contain;background:#fff"` };
+        return { src: '/images/og-default.jpg', srcset: '', dims: '' };
+    }
     const orig = imgUrl(l, l.cover);
     const origDim = imageSize(imgPath(l, l.cover));
     const v = variant(l, l.cover, 800);
@@ -868,6 +879,25 @@ ${dlazdice}
                 <p class="listing-pudorys-pozn"${ti(l.pudorys_note)}>${escapeHtml(l.pudorys_note)}</p>` : ''}
             </div>
         </section>`;
+}
+
+/** Film. Stahuje se až po spuštění (preload="none"), takže stránku
+ *  nezdrží ani na mobilních datech. */
+function renderVideo(l) {
+    if (!l.video) return '';
+    const poster = l.video.poster ? imgUrl(l, l.video.poster) : '';
+    const dim = l.video.poster ? imageSize(imgPath(l, l.video.poster)) : null;
+    return `<section class="listing-video-sekce">
+    <div class="container">
+        <h2 class="section-title" data-i18n="listing.detail.video">Film</h2>
+        <video class="listing-video" controls playsinline preload="none"${poster ? ` poster="${poster}"` : ''}${dimsAttr(dim)} aria-label="${escapeHtml(`${l.title} — film`)}">
+            <source src="${imgUrl(l, l.video.file)}" type="video/mp4">
+        </video>${l.video_ai ? `
+        <p class="listing-pudorys-pozn" data-i18n="listing.detail.video_ai">Film je vizualizace: vytvořila ho umělá inteligence podle skutečných výkresů a fotek domu. Stavba od základů, nábytek a okolí domu jsou ilustrační.</p>` : ''}
+    </div>
+</section>
+
+`;
 }
 
 function renderCard(l, cardTpl) {
@@ -1794,7 +1824,10 @@ function readListing(type, slug, errors) {
     const vsechny = listImages(slug, type);
     const pudorysy = vsechny.filter((f) => PUDORYS_NAME.test(f));
     const pred = vsechny.filter((f) => PRED_NAME.test(f));
-    const images = vsechny.filter((f) => !PUDORYS_NAME.test(f) && !PRED_NAME.test(f));
+    const images = vsechny.filter((f) => !PUDORYS_NAME.test(f) && !PRED_NAME.test(f) && !VIDEO_POSTER.test(f));
+    const video = fs.existsSync(path.join(LISTINGS_DIR, type, slug, VIDEO_FILE))
+        ? { file: VIDEO_FILE, poster: vsechny.find((f) => VIDEO_POSTER.test(f)) || null }
+        : null;
     const cover = findCover(images);
 
     if (data.type && data.type !== type) {
@@ -1873,6 +1906,10 @@ function readListing(type, slug, errors) {
         cover,
         gallery: images,
         pudorysy,
+        video,
+        // `video_ai: true` = film vytvořila AI podle výkresů a fotek. Pod přehrávačem
+        // to pak stojí napsané — kupující musí vědět, že se nedívá na záznam.
+        video_ai: String(data.video_ai).toLowerCase() === 'true',
         pred,
     };
 }
@@ -2296,7 +2333,7 @@ function buildDist() {
         // Návrhy referencí nesmí na web, dokud je klient neodsouhlasí.
         'NAVRHY-REFERENCI.md']);
     const PUBLIC_IMG = /\.(jpe?g|png|webp|gif|svg|ico)$/i;
-    const ASSET_URL = /(?<=["'\s,(;=]|janrehacek\.com)\/(?:assets\/[^"'\s?#&<>()]+?\.(?:css|js)|images\/[^"'\s?#&<>()]+?\.(?:jpe?g|png|webp))(?![\w.?%\/-])/gi;
+    const ASSET_URL = /(?<=["'\s,(;=]|janrehacek\.com)\/(?:assets\/[^"'\s?#&<>()]+?\.(?:css|js)|images\/[^"'\s?#&<>()]+?\.(?:jpe?g|png|webp|mp4))(?![\w.?%\/-])/gi;
     const stats = { files: 0, bytes: 0, versioned: 0 };
     const unresolved = new Set();
     const hashes = new Map();
@@ -2357,7 +2394,7 @@ function buildDist() {
     walk('nabidka', () => true);
     walk('investors', () => true);
     walk('realizace', () => true);
-    walk('images', (name) => PUBLIC_IMG.test(name));
+    walk('images', (name) => PUBLIC_IMG.test(name) || name === VIDEO_FILE);
 
     if (unresolved.size) {
         console.warn(`  ⚠ dist: ${unresolved.size} odkazů na neexistující soubory (bez ?v=): ${[...unresolved].slice(0, 5).join(', ')}`);
@@ -2436,6 +2473,7 @@ function build() {
             form_title: escapeHtml(l.title),
             form_message: escapeHtml('Mám zájem o prohlídku: ' + l.title),
             pudorysy: renderPudorysy(l),
+            video: renderVideo(l),
             realizace_blok: renderRealizaceBlok(l),
             mapa: renderMapa(l),
             status_ribbon: isInvest ? '' : statusRibbon,
@@ -2470,6 +2508,13 @@ function build() {
         });
 
         let vystup = html;
+        if (!l.cover) {
+            // Nabídka zatím bez fotek: hlavička bez obrázku a žádný nadpis
+            // „Galerie“ nad prázdnem. Až fotky přibudou, vrátí se to samo.
+            vystup = vystup
+                .replace(/<section class="listing-hero">\s*<img [^>]*>/, '<section class="listing-hero is-bez-fotky">')
+                .replace(/<section class="listing-gallery-section">[\s\S]*?<\/section>\n\n/, () => l.pudorysy.length ? renderGallery(l, '') + '\n\n' : '');
+        }
         if (CLOSED.has(l.status)) {
             // Prodaný byt už prohlídku nenabízí — z výzvy je pozvánka pro
             // majitele podobné nemovitosti (NÁVRH).
