@@ -5,7 +5,7 @@ status: nova
 # Den, kdy nabidka vysla na web. Radi vypisy (novejsi driv) a az se
 # nemovitost proda, spocita se z nej doba prodeje.
 nabidnuto: 2026-12-20
-price: Cena na vyžádání
+price: 6 490 000 Kč
 location_short: Ostrava — Michálkovice
 location_long: Ostrava-Michálkovice, ul. Briketářská
 # Souřadnice ULICE, ne konkrétního domu — mapa má ukázat lokalitu,
@@ -17,6 +17,7 @@ disposition: 3+kk
 # aby nikdo nemel pocit, ze jde o 113 m2 obytne plochy.
 area: 113
 building_type: Cihla
+ownership: Osobní
 condition: Po rekonstrukci
 # Třída z PENB — povinný údaj v inzerci podle § 7a zákona č. 406/2000 Sb.
 # Třídu C zadal Jan 20. 12. 2026.
@@ -29,6 +30,7 @@ info_extra:
   Přízemí: 75 m²
   Suterén: 38 m²
   Zahrada: 152 m²
+  Parkování: Dvě stání
   Koupelny: Dvě
 ---
 
@@ -58,6 +60,8 @@ Michálkovice jsou klidná okrajová část Ostravy s rodinnou zástavbou a zele
 - Šatna: 1,7 m²
 - Suterén: Vstup, sklad a tři sklepy, 38 m²
 - Zahrada: 152 m² k výlučnému užívání
+- Parkování: Dvě stání
+- Vlastnictví: Osobní
 - Světlá výška: 2,50 m
 - Vytápění: Elektrické podlahové topení a krbová kamna
 - Teplá voda: Elektrický bojler
