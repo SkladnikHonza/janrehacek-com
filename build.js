@@ -504,6 +504,14 @@ function listImages(slug, type) {
     return fs.readdirSync(dir, { withFileTypes: true })
         .filter(e => e.isFile() && IMG_EXT.test(e.name))
         .map(e => e.name)
+        .filter((name, _, vse) => {
+            // Repozitář leží na ploše v iCloudu a ten občas založí kopii
+            // „film 2.jpg“ vedle „film.jpg“. V galerii by byla jako fotka navíc.
+            const puvodni = name.replace(/ \d+(\.\w+)$/, '$1');
+            if (puvodni === name || !vse.includes(puvodni)) return true;
+            console.warn(`  ⚠ ${type}/${slug}: přeskakuji kopii z iCloudu „${name}“ — smaž ji`);
+            return false;
+        })
         .sort();
 }
 
