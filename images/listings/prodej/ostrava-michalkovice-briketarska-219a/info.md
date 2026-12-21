@@ -17,7 +17,7 @@ disposition: 3+1
 # aby nikdo nemel pocit, ze jde o 112 m2 obytne plochy.
 area: 112
 building_type: Cihla
-# Stejne jako u bytu B ze stejneho prohlaseni vlastnika — Jan potvrdi.
+# Osobni vlastnictvi potvrdil Jan 21. 12. 2026.
 ownership: Osobní
 condition: Dobrý
 # Třída z PENB — povinný údaj v inzerci podle § 7a zákona č. 406/2000 Sb.
