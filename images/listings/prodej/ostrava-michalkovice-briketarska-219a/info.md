@@ -31,6 +31,7 @@ info_extra:
   Přízemí: 75 m²
   Suterén: 37 m²
   Zahrada: 189 m²
+  Parkování: Dvě stání
   WC: Samostatné
 ---
 
@@ -62,6 +63,7 @@ Michálkovice jsou klidná okrajová část Ostravy s rodinnou zástavbou a zele
 - WC: Samostatné
 - Suterén: Vstup, sklad, dílna, kotelna a tři sklepy, 37 m²
 - Zahrada: 189 m² k výlučnému užívání
+- Parkování: Dvě stání
 - Vlastnictví: Osobní
 - Vytápění: Zplyňovací kotel na tuhá paliva, radiátory
 - Teplá voda: Kombinovaný bojler
