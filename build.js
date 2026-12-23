@@ -2407,6 +2407,7 @@ function buildDist() {
     walk('investors', () => true);
     walk('realizace', () => true);
     walk('domov', () => true);           // tajny oddil: jen zasifrovana data + verejna brana s heslem
+    walk('popelnik', () => true);        // tajny oddil popelniku: stejne jako domov
     walk('images', (name) => PUBLIC_IMG.test(name) || name === VIDEO_FILE);
 
     if (unresolved.size) {

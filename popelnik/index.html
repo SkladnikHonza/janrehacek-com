@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soukromé · Jan Řeháček</title>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+html,body{margin:0;background:#0a0b0d;color:#ece8e1}
+body{font-family:'Manrope',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+#brana{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;box-sizing:border-box;position:relative;overflow:hidden}
+#brana::before{content:"";position:absolute;inset:-20%;background:
+ radial-gradient(60% 50% at 30% 30%,rgba(212,165,116,.16),transparent 70%),
+ radial-gradient(50% 60% at 75% 70%,rgba(70,120,170,.14),transparent 70%);
+ animation:drift 18s ease-in-out infinite alternate}
+#brana::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%)}
+@keyframes drift{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+.b-in{position:relative;z-index:1;width:min(420px,100%);text-align:center}
+.b-brand{display:inline-block;color:#9b968d;text-decoration:none;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:40px}
+.b-lock{width:52px;height:52px;margin:0 auto 22px;border:1px solid rgba(212,165,116,.45);border-radius:50%;display:grid;place-items:center;color:#d4a574}
+#brana h1{font-family:'Geist',sans-serif;font-weight:300;font-size:clamp(30px,6vw,40px);letter-spacing:-.01em;margin:0 0 12px}
+.b-text{color:#a9a49b;line-height:1.6;margin:0 0 30px;font-size:15px}
+#brana form{display:flex;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px;transition:border-color .2s}
+#brana form:focus-within{border-color:rgba(212,165,116,.7)}
+#brana input[type=password]{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:16px;padding:10px 16px}
+#brana input::placeholder{color:#77736c}
+#brana button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#d4a574;color:#14110d;font-size:20px;cursor:pointer;transition:transform .15s,background .2s}
+#brana button:hover{background:#e2b98d}#brana button:active{transform:scale(.95)}#brana button:disabled{opacity:.5;cursor:wait}
+.b-rem{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#8d8880;font-size:13px;cursor:pointer}
+.b-rem input{accent-color:#d4a574}
+#bm{min-height:22px;margin:16px 0 0;font-size:14px;color:#e6a58a}
+#bm.ok{color:#a9a49b}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+body.open #brana{display:none}
+</style>
+</head>
+<body>
+<main id="brana">
+  <div class="b-in">
+    <a class="b-brand" href="/">janrehacek.com</a>
+    <div class="b-lock" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="9" width="16" height="12" rx="2.5"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1 data-g="title">Soukromá stránka</h1>
+    <p class="b-text" data-g="text">Tahle část webu je jen pro naše blízké. Zadejte heslo, které jste od nás dostali.</p>
+    <form id="bf" autocomplete="on">
+      <input type="text" name="username" value="rodina" autocomplete="username" hidden>
+      <input id="bp" type="password" name="password" autocomplete="current-password" placeholder="Heslo" data-gp="ph" required>
+      <button id="bb" type="submit" aria-label="OK">→</button>
+    </form>
+    <label class="b-rem"><input type="checkbox" id="br" checked> <span data-g="remember">Zapamatovat na tomto zařízení</span></label>
+    <p id="bm" role="status" aria-live="polite"></p>
+  </div>
+</main>
+<div id="app"></div>
+<script>
+(() => {
+'use strict';
+const CFG = {"salt":"dNXzD7MG2EOinuJCnDlV+w==","it":600000,"dir":"/popelnik/d/"};
+const G = {
+ cs:['Soukromá stránka','Tahle část webu je jen pro naše blízké. Zadejte heslo, které jste od nás dostali.','Heslo','Zapamatovat na tomto zařízení','Heslo nesedí. Zkuste to znovu.','Otevírám…','Tento prohlížeč neumí stránku otevřít. Zkuste aktuální Chrome nebo Safari.'],
+ sk:['Súkromná stránka','Táto časť webu je len pre našich blízkych. Zadajte heslo, ktoré ste od nás dostali.','Heslo','Zapamätať na tomto zariadení','Heslo nesedí. Skúste to znova.','Otváram…','Tento prehliadač nevie stránku otvoriť. Skúste aktuálny Chrome alebo Safari.'],
+ en:['Private page','This part of the website is only for our family and friends. Enter the password you received from us.','Password','Remember on this device','Wrong password. Please try again.','Opening…','This browser can’t open the page. Please try a current Chrome or Safari.'],
+ de:['Private Seite','Dieser Teil der Website ist nur für unsere Familie und Freunde. Geben Sie das Passwort ein, das Sie von uns erhalten haben.','Passwort','Auf diesem Gerät merken','Falsches Passwort. Bitte erneut versuchen.','Wird geöffnet…','Dieser Browser kann die Seite nicht öffnen. Bitte ein aktuelles Chrome oder Safari verwenden.'],
+ fr:['Page privée','Cette partie du site est réservée à notre famille et à nos amis. Saisissez le mot de passe que nous vous avons donné.','Mot de passe','Se souvenir sur cet appareil','Mot de passe incorrect. Réessayez.','Ouverture…','Ce navigateur ne peut pas ouvrir la page. Essayez une version récente de Chrome ou Safari.'],
+ it:['Pagina privata','Questa parte del sito è riservata alla nostra famiglia e agli amici. Inserisci la password che hai ricevuto da noi.','Password','Ricorda su questo dispositivo','Password errata. Riprova.','Apertura…','Questo browser non riesce ad aprire la pagina. Prova una versione recente di Chrome o Safari.'],
+ es:['Página privada','Esta parte de la web es solo para nuestra familia y amigos. Introduce la contraseña que te dimos.','Contraseña','Recordar en este dispositivo','Contraseña incorrecta. Inténtalo de nuevo.','Abriendo…','Este navegador no puede abrir la página. Prueba con una versión actual de Chrome o Safari.'],
+ pl:['Strona prywatna','Ta część strony jest tylko dla naszej rodziny i przyjaciół. Wpisz hasło, które od nas otrzymałeś.','Hasło','Zapamiętaj na tym urządzeniu','Nieprawidłowe hasło. Spróbuj ponownie.','Otwieranie…','Ta przeglądarka nie potrafi otworzyć strony. Spróbuj aktualnego Chrome lub Safari.'],
+ ru:['Личная страница','Эта часть сайта только для нашей семьи и друзей. Введите пароль, который вы получили от нас.','Пароль','Запомнить на этом устройстве','Неверный пароль. Попробуйте ещё раз.','Открываю…','Этот браузер не может открыть страницу. Попробуйте актуальный Chrome или Safari.'],
+ ja:['プライベートページ','このページは家族と友人だけのものです。お伝えしたパスワードを入力してください。','パスワード','このデバイスに記憶する','パスワードが違います。もう一度お試しください。','開いています…','このブラウザではページを開けません。最新の Chrome または Safari をお試しください。'],
+ zh:['私人页面','网站的这一部分仅供我们的家人和朋友浏览。请输入我们给您的密码。','密码','在此设备上记住','密码错误，请重试。','正在打开…','此浏览器无法打开该页面。请使用最新版 Chrome 或 Safari。']
+};
+let lang = 'cs';
+try {
+  const s = localStorage.getItem('preferredLang');
+  if (s && G[s]) lang = s; else { const b = (navigator.language || 'cs').toLowerCase().split('-')[0]; lang = G[b] ? b : (b === 'cs' ? 'cs' : 'en'); }
+} catch (e) {}
+const g = (i) => (G[lang] || G.cs)[i];
+const $ = (id) => document.getElementById(id);
+document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+document.querySelector('[data-g=title]').textContent = g(0);
+document.querySelector('[data-g=text]').textContent = g(1);
+$('bp').placeholder = g(2);
+document.querySelector('[data-g=remember]').textContent = g(3);
+
+const KEYNAME = 'popelnik.k1';
+const te = new TextEncoder(), td = new TextDecoder();
+const toB64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+let KEY = null, MAN = null;
+const urls = new Map();
+
+async function fetchBuf(url, onProgress) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url);
+  const total = +r.headers.get('content-length') || 0;
+  if (!onProgress || !r.body || !total) return new Uint8Array(await r.arrayBuffer());
+  const reader = r.body.getReader(); const parts = []; let got = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(got / total); }
+  const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
+}
+async function decrypt(u8) {
+  return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8.subarray(0, 12) }, KEY, u8.subarray(12)));
+}
+async function bytes(path, onProgress) {
+  if (CFG.dev) return fetchBuf(path, onProgress);
+  const f = MAN.files[path]; if (!f) throw new Error('missing ' + path);
+  return decrypt(await fetchBuf(CFG.dir + f[0], onProgress));
+}
+async function media(path, onProgress) {
+  if (urls.has(path)) return urls.get(path);
+  let u;
+  if (CFG.dev) u = path;
+  else { const f = MAN.files[path]; if (!f) return null; u = URL.createObjectURL(new Blob([await bytes(path, onProgress)], { type: f[1] })); }
+  urls.set(path, u); return u;
+}
+function has(path) { return CFG.dev ? (CFG.files || []).includes(path) : !!(MAN && MAN.files[path]); }
+
+async function open(raw, remember) {
+  KEY = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  MAN = JSON.parse(td.decode(await decrypt(await fetchBuf(CFG.dir + 'm.bin'))));
+  if (remember) try { localStorage.setItem(KEYNAME, toB64(new Uint8Array(raw))); } catch (e) {}
+  start();
+}
+function start() {
+  window.DOMOV = { media, bytes, has, dev: !!CFG.dev, lock() { try { localStorage.removeItem(KEYNAME); } catch (e) {} location.replace(location.pathname); } };
+  const st = document.createElement('style'); st.textContent = MAN.css; document.head.appendChild(st);
+  $('app').innerHTML = MAN.html;
+  document.body.classList.add('open');
+  document.title = MAN.title || document.title;
+  const sc = document.createElement('script'); sc.textContent = MAN.js; document.body.appendChild(sc);
+}
+if (CFG.dev) { MAN = CFG.man; start(); return; }
+
+const msg = (t, ok) => { $('bm').textContent = t || ''; $('bm').className = ok ? 'ok' : ''; };
+if (!window.crypto || !crypto.subtle) { msg(g(6)); $('bb').disabled = true; return; }
+const saved = (() => { try { return localStorage.getItem(KEYNAME); } catch (e) { return null; } })();
+if (saved) { msg(g(5), true); open(fromB64(saved), false).catch(() => { try { localStorage.removeItem(KEYNAME); } catch (e) {} msg(''); }); }
+
+$('bf').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const pw = $('bp').value.normalize('NFC'); if (!pw) return;
+  $('bb').disabled = true; msg(g(5), true);
+  try {
+    const base = await crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveBits']);
+    const raw = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: fromB64(CFG.salt), iterations: CFG.it, hash: 'SHA-256' }, base, 256);
+    await open(raw, $('br').checked);
+  } catch (e) {
+    msg(g(4)); $('bf').classList.remove('shake'); void $('bf').offsetWidth; $('bf').classList.add('shake'); $('bp').select();
+  } finally { $('bb').disabled = false; }
+});
+$('bp').focus();
+})();
+</script>
+</body>
+</html>
